@@ -1,0 +1,26 @@
+{
+  "request": "GET /v2/aggs/ticker/AAPL/prev?adjusted=true",
+  "status": 200,
+  "body": {
+    "ticker": "AAPL",
+    "queryCount": 1,
+    "resultsCount": 1,
+    "adjusted": true,
+    "results": [
+      {
+        "T": "AAPL",
+        "v": 3.3543945e+07,
+        "vw": 346.2836,
+        "o": 349.485,
+        "c": 346.85,
+        "h": 349.485,
+        "l": 343.72,
+        "t": 1796288400000,
+        "n": 661844
+      }
+    ],
+    "status": "OK",
+    "request_id": "scrubbed",
+    "count": 1
+  }
+}

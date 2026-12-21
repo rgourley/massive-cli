@@ -1,0 +1,6 @@
+args: get /v3/reference/tickers/NOSUCHTICKERZZ --base-url BASE_URL
+env: MASSIVE_ERROR_FORMAT=json
+exit: 1
+-- stdout --
+-- stderr --
+{"error": "error", "message": "HTTP 404: Ticker not found. (request_id scrubbed)", "exit_code": 1, "status": 404, "request_id": "scrubbed"}

@@ -1,0 +1,40 @@
+{
+  "request": "GET /v3/reference/tickers?limit=2",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "ticker": "A",
+        "name": "Agilent Technologies Inc.",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "XNYS",
+        "type": "CS",
+        "active": true,
+        "currency_name": "usd",
+        "cik": "0001090872",
+        "composite_figi": "BBG000C2V3D6",
+        "share_class_figi": "BBG001SCTQY4",
+        "last_updated_utc": "2026-12-04T07:09:19.083341764Z"
+      },
+      {
+        "ticker": "AA",
+        "name": "Alcoa Corporation",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "XNYS",
+        "type": "CS",
+        "active": true,
+        "currency_name": "usd",
+        "cik": "0001675149",
+        "composite_figi": "BBG00B3T3HD3",
+        "share_class_figi": "BBG00B3T3HF1",
+        "last_updated_utc": "2026-12-04T07:09:19.083342415Z"
+      }
+    ],
+    "status": "OK",
+    "request_id": "scrubbed",
+    "count": 2,
+    "next_url": "https://api.massive.com/v3/reference/tickers?cursor=YXA9JTVCJTIyQUElMjIlMkMlMjJzdG9ja3MlMjIlMkMlMjIyMDI2LTEyLTAzJTIyJTVEJmFzPSU1QiUyMkFBMDAwMTY3NTE0OSUyMiU1RCZsaW1pdD0yJnNvcnQ9dGlja2Vy"
+  }
+}

@@ -1,0 +1,35 @@
+args: stocks aggregates AAPL 1 day 2026-11-02 2026-11-06 --fields t,c --base-url BASE_URL
+exit: 0
+-- stdout --
+{
+  "ticker": "AAPL",
+  "queryCount": 5,
+  "resultsCount": 5,
+  "adjusted": true,
+  "results": [
+    {
+      "t": 1793595600000,
+      "c": 338.32
+    },
+    {
+      "t": 1793682000000,
+      "c": 331.9
+    },
+    {
+      "t": 1793768400000,
+      "c": 349.51
+    },
+    {
+      "t": 1793854800000,
+      "c": 344.17
+    },
+    {
+      "t": 1793941200000,
+      "c": 342.37
+    }
+  ],
+  "status": "OK",
+  "request_id": "scrubbed",
+  "count": 5
+}
+-- stderr --

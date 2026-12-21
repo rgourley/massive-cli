@@ -1,0 +1,39 @@
+{
+  "request": "GET /v3/reference/tickers?cursor=YXA9JTVCJTIyQUElMjIlMkMlMjJzdG9ja3MlMjIlMkMlMjIyMDI2LTEyLTAzJTIyJTVEJmFzPSU1QiUyMkFBMDAwMTY3NTE0OSUyMiU1RCZsaW1pdD0yJnNvcnQ9dGlja2Vy",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "ticker": "AAA",
+        "name": "Alternative Access First Priority CLO Bond ETF",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "ARCX",
+        "type": "ETF",
+        "active": true,
+        "currency_name": "usd",
+        "cik": "0001776878",
+        "composite_figi": "BBG01B0JRCS6",
+        "share_class_figi": "BBG01B0JRCT5",
+        "last_updated_utc": "2026-12-04T07:09:19.083342586Z"
+      },
+      {
+        "ticker": "AAAA",
+        "name": "Amplius Aggressive Asset Allocation ETF",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "BATS",
+        "type": "ETF",
+        "active": true,
+        "currency_name": "usd",
+        "composite_figi": "BBG01W275XX6",
+        "share_class_figi": "BBG01W275ZB5",
+        "last_updated_utc": "2026-12-04T07:09:19.083342786Z"
+      }
+    ],
+    "status": "OK",
+    "request_id": "scrubbed",
+    "count": 2,
+    "next_url": "https://api.massive.com/v3/reference/tickers?cursor=YXA9JTVCJTIyQUFBQSUyMiUyQyUyMnN0b2NrcyUyMiUyQyUyMjIwMjYtMTItMDMlMjIlNUQmYXM9JTVCJTIyQUFBQSUyMiU1RCZsaW1pdD0yJnNvcnQ9dGlja2Vy"
+  }
+}

@@ -1,0 +1,61 @@
+# Release the Go binary when a v* tag is pushed, e.g. v0.2.0.
+#
+# GoReleaser builds the archives for macOS, Linux, and Windows, publishes the
+# GitHub release, the Homebrew cask, the Scoop manifest, and the Docker image.
+# cosign signs the checksums file with the identity of this workflow (keyless,
+# so there is no signing key to keep). syft writes an SBOM for each archive.
+# GitHub attests the build provenance of each archive.
+#
+# Needs the secret PACKAGES_TOKEN: a token that can push to the homebrew-tap and
+# scoop-bucket repositories (GITHUB_TOKEN can push to this repository only).
+#
+# To check a release on your machine:
+#   gh attestation verify massive_<version>_darwin_arm64.tar.gz --repo rgourley/massive-cli
+#   cosign verify-blob --bundle checksums.txt.sigstore.json \
+#     --certificate-identity-regexp 'https://github.com/rgourley/massive-cli/' \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com checksums.txt
+name: release-go
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write       # the GitHub release
+  packages: write       # the image on ghcr.io
+  id-token: write       # keyless cosign signing and the provenance attestation
+  attestations: write   # the provenance attestation
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0    # GoReleaser reads the earlier tags for the changelog
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: sigstore/cosign-installer@v3
+      - uses: anchore/sbom-action/download-syft@v0
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
+      # GitHub stores attestations only for a public repository or one in an organization.
+      - uses: actions/attest-build-provenance@v2
+        if: ${{ !github.event.repository.private || github.event.repository.owner.type == 'Organization' }}
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/checksums.txt

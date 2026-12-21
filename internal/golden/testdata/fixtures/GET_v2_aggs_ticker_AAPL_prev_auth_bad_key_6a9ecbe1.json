@@ -1,0 +1,9 @@
+{
+  "request": "GET /v2/aggs/ticker/AAPL/prev [auth bad-key]",
+  "status": 401,
+  "body": {
+    "status": "ERROR",
+    "request_id": "scrubbed",
+    "error": "Unknown API Key"
+  }
+}

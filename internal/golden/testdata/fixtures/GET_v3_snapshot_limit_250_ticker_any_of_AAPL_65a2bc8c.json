@@ -1,0 +1,66 @@
+{
+  "request": "GET /v3/snapshot?limit=250\u0026ticker.any_of=AAPL",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "market_status": "open",
+        "name": "Apple Inc.",
+        "ticker": "AAPL",
+        "type": "stocks",
+        "session": {
+          "change": 0.627,
+          "change_percent": 0.181,
+          "early_trading_change": 2.88,
+          "early_trading_change_percent": 0.83,
+          "regular_trading_change": 0.627,
+          "regular_trading_change_percent": 0.181,
+          "close": 347.06,
+          "high": 350.768,
+          "low": 345.822,
+          "open": 349.76,
+          "volume": 1.1535044e+07,
+          "previous_close": 346.85,
+          "price": 347.477,
+          "last_updated": 1796402208723700223,
+          "vwap": 348.59566,
+          "decimal_volume": "11535044.075353"
+        },
+        "last_quote": {
+          "last_updated": 1796401308667016495,
+          "timeframe": "DELAYED",
+          "ask": 347.83,
+          "ask_size": 40,
+          "ask_exchange": 15,
+          "bid": 347.74,
+          "bid_size": 40,
+          "bid_exchange": 15
+        },
+        "last_trade": {
+          "last_updated": 1796401308579597913,
+          "timeframe": "DELAYED",
+          "id": "7881",
+          "price": 347.79,
+          "size": 40,
+          "exchange": 15,
+          "decimal_size": "40.0"
+        },
+        "last_minute": {
+          "close": 347.058,
+          "high": 347.059,
+          "low": 346.974,
+          "transactions": 60,
+          "open": 347.008,
+          "volume": 47559,
+          "vwap": 347.01526,
+          "last_updated": 1796402161313390324,
+          "decimal_volume": "47559.946579"
+        },
+        "fmv": 347.477,
+        "fmv_last_updated": 1796402208107220480
+      }
+    ],
+    "status": "OK",
+    "request_id": "scrubbed"
+  }
+}

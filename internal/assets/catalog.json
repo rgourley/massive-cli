@@ -1,0 +1,3623 @@
+{
+ "source": "https://massive.com/docs/llms.txt",
+ "streams": [
+  {
+   "market": "crypto",
+   "name": "aggregates-per-minute",
+   "title": "Aggregates (Per Minute)",
+   "prefix": "XA",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/crypto"
+   },
+   "description": "Stream minute-by-minute aggregated OHLC (Open, High, Low, Close) and volume data for a specified cryptocurrency pair via WebSocket. These aggregates update continuously in Coordinated Universal Time (UTC). If no trades occur within a given minute, no bar is emitted, transparently indicating a period without trading activity. This endpoint provides a live feed of aggregated bars, enabling users to monitor intraday price movements, refine trading strategies, and power real-time crypto market visualizations.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: XA",
+     "description": "The event type."
+    },
+    {
+     "name": "pair",
+     "type": "string",
+     "description": "The crypto pair."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The open price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The close price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The high price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The low price for this aggregate window."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The volume of trades during this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "vw",
+     "type": "number",
+     "description": "The volume weighted average price."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The average trade size for this aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "crypto",
+   "name": "aggregates-per-second",
+   "title": "Aggregates (Per Second)",
+   "prefix": "XAS",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/crypto"
+   },
+   "description": "Stream second-by-second aggregated OHLC (Open, High, Low, Close) and volume data for a specified cryptocurrency pair via WebSocket. These aggregates update continuously in Coordinated Universal Time (UTC). If no trades occur within a given minute, no bar is emitted, transparently indicating a period without trading activity. This endpoint provides a live feed of aggregated bars, enabling users to monitor intraday price movements, refine trading strategies, and power real-time crypto market visualizations.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: XAS",
+     "description": "The event type."
+    },
+    {
+     "name": "pair",
+     "type": "string",
+     "description": "The crypto pair."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The open price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The close price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The high price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The low price for this aggregate window."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The volume of trades during this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "vw",
+     "type": "number",
+     "description": "The volume weighted average price."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The average trade size for this aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "crypto",
+   "name": "fair-market-value",
+   "title": "Fair Market Value",
+   "prefix": "FMV",
+   "param": "ticker",
+   "feeds": {
+    "business": "wss://business.massive.com/crypto"
+   },
+   "description": "Stream real-time Fair Market Value (FMV) data for a specified cryptocurrency pair via WebSocket. This proprietary metric, available exclusively to Business plan users, provides an algorithmically derived, real-time estimate of the crypto pair\u2019s fair market price. By delivering accurate, continuous valuation data, this feed supports more informed trading decisions, enhanced analytics, and improved risk management.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: FMV",
+     "description": "The event type."
+    },
+    {
+     "name": "fmv",
+     "type": "number",
+     "description": "Fair market value is only available on Business plans. It is our proprietary algorithm to generate a real-time, accurate, fair market value of a tradable security. For more information, contact us."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given security."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The nanosecond timestamp."
+    }
+   ]
+  },
+  {
+   "market": "crypto",
+   "name": "quotes",
+   "title": "Quotes",
+   "prefix": "XQ",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/crypto"
+   },
+   "description": "Stream quote data for specified cryptocurrency pairs via WebSocket. Each message delivers current bid/ask prices, sizes, and relevant metadata from multiple exchanges as they update, allowing users to monitor evolving market conditions, guide trading decisions, and support responsive, data-driven applications.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: XQ",
+     "description": "The event type."
+    },
+    {
+     "name": "pair",
+     "type": "string",
+     "description": "The crypto pair."
+    },
+    {
+     "name": "bp",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "bs",
+     "type": "number",
+     "description": "The bid size."
+    },
+    {
+     "name": "ap",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "as",
+     "type": "number",
+     "description": "The ask size."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix MS."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "description": "The crypto exchange ID. See Exchanges for a list of exchanges and their IDs."
+    },
+    {
+     "name": "r",
+     "type": "integer",
+     "description": "The timestamp that the tick was received by Massive."
+    }
+   ]
+  },
+  {
+   "market": "crypto",
+   "name": "trades",
+   "title": "Trades",
+   "prefix": "XT",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/crypto"
+   },
+   "description": "Stream trade data for crypto pairs via WebSocket. Each message delivers key trade details (price, size, exchange, conditions, and timestamps) as they occur, enabling users to track market activity, power live dashboards, and inform rapid decision-making.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: XT",
+     "description": "The event type."
+    },
+    {
+     "name": "pair",
+     "type": "string",
+     "description": "The crypto pair."
+    },
+    {
+     "name": "p",
+     "type": "number",
+     "description": "The price."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix MS."
+    },
+    {
+     "name": "s",
+     "type": "number",
+     "description": "The size."
+    },
+    {
+     "name": "c",
+     "type": "array[integer]",
+     "description": "The conditions. 0 (or empty array): empty 1: sellside 2: buyside"
+    },
+    {
+     "name": "i",
+     "type": "integer",
+     "description": "The ID of the trade (optional)."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "description": "The crypto exchange ID. See Exchanges for a list of exchanges and their IDs."
+    },
+    {
+     "name": "r",
+     "type": "integer",
+     "description": "The timestamp that the tick was received by Massive."
+    }
+   ]
+  },
+  {
+   "market": "forex",
+   "name": "aggregates-per-minute",
+   "title": "Aggregates (Per Minute)",
+   "prefix": "CA",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/forex"
+   },
+   "description": "Stream minute-by-minute aggregated OHLC (Open, High, Low, Close) and volume data for a specified Forex currency pair via WebSocket. These aggregates update continuously in Coordinated Universal Time (UTC) and are derived from the best bid/offer quotes rather than executed trades. If no new quotes occur within a given minute, no bar is emitted, transparently indicating a period without market updates. By providing a continuous feed of updated market snapshots, this endpoint supports intraday analysis, dynamic charting, and the refinement of real-time Forex trading strategies.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: CA",
+     "description": "The event type."
+    },
+    {
+     "name": "pair",
+     "type": "string",
+     "description": "The currency pair."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The open price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The close price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The high price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The low price for this aggregate window."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The volume of trades during this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "forex",
+   "name": "aggregates-per-second",
+   "title": "Aggregates (Per Second)",
+   "prefix": "CAS",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/forex"
+   },
+   "description": "Stream second-by-second aggregated OHLC (Open, High, Low, Close) and volume data for a specified Forex currency pair via WebSocket. These aggregates update continuously in Coordinated Universal Time (UTC) and are derived from the best bid/offer quotes rather than executed trades. If no new quotes occur within a given minute, no bar is emitted, transparently indicating a period without market updates. By providing a continuous feed of updated market snapshots, this endpoint supports intraday analysis, dynamic charting, and the refinement of real-time Forex trading strategies.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: CAS",
+     "description": "The event type."
+    },
+    {
+     "name": "pair",
+     "type": "string",
+     "description": "The currency pair."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The open price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The close price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The high price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The low price for this aggregate window."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The volume of trades during this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "forex",
+   "name": "fair-market-value",
+   "title": "Fair Market Value",
+   "prefix": "FMV",
+   "param": "ticker",
+   "feeds": {
+    "business": "wss://business.massive.com/forex"
+   },
+   "description": "Stream real-time Fair Market Value (FMV) data for a specified Forex currency pair via WebSocket. This proprietary metric, available exclusively to Business plan users, provides an algorithmically derived, real-time estimate of the currency pair\u2019s fair market price. By delivering accurate, continuous valuation data, this feed supports more informed trading decisions, enhanced analytics, and improved risk management.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: FMV",
+     "description": "The event type."
+    },
+    {
+     "name": "fmv",
+     "type": "number",
+     "description": "Fair market value is only available on Business plans. It is our proprietary algorithm to generate a real-time, accurate, fair market value of a tradable security. For more information, contact us."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given security."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The nanosecond timestamp."
+    }
+   ]
+  },
+  {
+   "market": "forex",
+   "name": "quotes",
+   "title": "Quotes",
+   "prefix": "C",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/forex"
+   },
+   "description": "Stream real-time Best Bid and Offer (BBO) quote data for specified Forex currency pairs via WebSocket. Each message provides the current bid/ask prices, sizes, and associated metadata as they update, enabling users to monitor evolving market conditions, guide trading decisions, and power responsive, data-driven applications.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: C",
+     "description": "The event type."
+    },
+    {
+     "name": "p",
+     "type": "string",
+     "description": "The current pair."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "a",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "b",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix MS."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "aggregates-per-minute",
+   "title": "Aggregates (Per Minute)",
+   "prefix": "AM",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/futures",
+    "real-time": "wss://socket.massive.com/futures"
+   },
+   "description": "Stream minute-by-minute aggregated OHLC (Open, High, Low, Close) and volume data for a specified futures contract ticker via WebSocket. Aggregates are continuously updated in Central Time (CT) and are constructed from all trades occurring within each defined aggregation window. If no trades occur during the window, no aggregate bar is emitted, indicating a period of inactivity. The response includes key metrics such as open, high, low, close, trade volume, and the start and end timestamps for each window.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: AM",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given future."
+    },
+    {
+     "name": "v",
+     "type": "number",
+     "description": "The tick volume."
+    },
+    {
+     "name": "dv",
+     "type": "number",
+     "description": "The total US dollar value of shares traded within the aggregate window."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening tick price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing tick price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest tick price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest tick price for this aggregate window."
+    },
+    {
+     "name": "n",
+     "type": "number",
+     "description": "The total number of transactions that occurred within the aggregate window"
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "aggregates-per-second",
+   "title": "Aggregates (Per Second)",
+   "prefix": "A",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/futures",
+    "real-time": "wss://socket.massive.com/futures"
+   },
+   "description": "Stream second-by-second aggregated OHLC (Open, High, Low, Close) and volume data for a specified futures contract ticker via WebSocket. Aggregates are continuously updated in Central Time (CT) and are constructed from all trades occurring within each defined aggregation window. If no trades occur during the window, no aggregate bar is emitted, indicating a period of inactivity. The response includes key metrics such as open, high, low, close, trade volume, and the start and end timestamps for each window.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: A",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given future."
+    },
+    {
+     "name": "v",
+     "type": "number",
+     "description": "The tick volume."
+    },
+    {
+     "name": "dv",
+     "type": "number",
+     "description": "The total US dollar value of shares traded within the aggregate window."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening tick price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing tick price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest tick price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest tick price for this aggregate window."
+    },
+    {
+     "name": "n",
+     "type": "number",
+     "description": "The total number of transactions that occurred within the aggregate window"
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "quotes",
+   "title": "Quotes",
+   "prefix": "Q",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/futures",
+    "real-time": "wss://socket.massive.com/futures"
+   },
+   "description": "Stream BBO (Best Bid and Offer) quote data for futures tickers via WebSocket. Each message provides the current best bid/ask prices, sizes, and related metadata as they update, allowing users to monitor evolving market conditions, inform trading decisions, and maintain responsive, data-driven applications.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: Q",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given future."
+    },
+    {
+     "name": "bp",
+     "type": "number",
+     "description": "The bid price is expressed per unit of the underlying asset, and you apply the contract multiplier to get the full contract value."
+    },
+    {
+     "name": "bs",
+     "type": "integer",
+     "description": "The quote size represents the number of futures contracts available at the given bid price."
+    },
+    {
+     "name": "bt",
+     "type": "integer",
+     "description": "The timestamp when the bid was submitted to the exchange."
+    },
+    {
+     "name": "ap",
+     "type": "number",
+     "description": "The ask price is expressed per unit of the underlying asset, and you apply the contract multiplier to get the full contract value."
+    },
+    {
+     "name": "as",
+     "type": "integer",
+     "description": "The quote size represents the number of futures contracts available at the given ask price."
+    },
+    {
+     "name": "at",
+     "type": "integer",
+     "description": "The timestamp when the ask was submitted to the exchange."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The timestamp in Unix MS."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "trades",
+   "title": "Trades",
+   "prefix": "T",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/futures",
+    "real-time": "wss://socket.massive.com/futures"
+   },
+   "description": "Stream tick-level trade data for futures tickers via WebSocket. Each message delivers key trade details (price, size, exchange, conditions, and timestamps) as they occur, enabling users to track market activity, power live dashboards, and inform rapid decision-making.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: T",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given future."
+    },
+    {
+     "name": "p",
+     "type": "number",
+     "description": "The trade price is quoted per unit of the underlying asset, with the total contract value determined by multiplying by the contract\u2019s specific multiplier."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The trade size shows the number of futures contracts actually exchanged."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The timestamp in Unix MS."
+    },
+    {
+     "name": "q",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which message events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11)."
+    }
+   ]
+  },
+  {
+   "market": "indices",
+   "name": "aggregates-per-minute",
+   "title": "Aggregates (Per Minute)",
+   "prefix": "AM",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/indices",
+    "real-time": "wss://socket.massive.com/indices"
+   },
+   "description": "Stream minute-by-minute aggregated OHLC (Open, High, Low, Close) for a specified index via WebSocket. These aggregates update continuously in Eastern Time (ET) and capture changes in the index\u2019s values. Unlike stocks or options, index aggregates are derived from index values rather than individual trades. If no new index updates occur within a given minute, no bar is emitted. By providing an ongoing feed of updated market snapshots, this endpoint enables users to track intraday index movements, refine analysis, and power real-time market visualizations.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: AM",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The symbol representing the given index."
+    },
+    {
+     "name": "op",
+     "type": "number",
+     "description": "Today's official opening value."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening index value for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing index value for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest index value for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest index value for this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "indices",
+   "name": "aggregates-per-second",
+   "title": "Aggregates (Per Second)",
+   "prefix": "A",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/indices",
+    "real-time": "wss://socket.massive.com/indices"
+   },
+   "description": "Stream second-by-second aggregated OHLC (Open, High, Low, Close) for a specified index via WebSocket. These aggregates update continuously in Eastern Time (ET) and capture changes in the index\u2019s values. Unlike stocks or options, index aggregates are derived from index values rather than individual trades. If no new index updates occur within a given minute, no bar is emitted. By providing an ongoing feed of updated market snapshots, this endpoint enables users to track intraday index movements, refine analysis, and power real-time market visualizations.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: A",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The symbol representing the given index."
+    },
+    {
+     "name": "op",
+     "type": "number",
+     "description": "Today's official opening value."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening index value for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing index value for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest index value for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest index value for this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "indices",
+   "name": "value",
+   "title": "Value",
+   "prefix": "V",
+   "param": "ticker",
+   "feeds": {
+    "business": "wss://business.massive.com/indices"
+   },
+   "description": "Stream real-time index value updates for specified index tickers via WebSocket. Each message provides the index\u2019s current value and timestamp, allowing users to monitor fluctuations in key market benchmarks or sectors throughout the trading session. This continuous feed supports live market analysis, trend identification, and integration of index-based signals into trading strategies and research.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: V",
+     "description": "The event type."
+    },
+    {
+     "name": "val",
+     "type": "number",
+     "description": "The value of the index."
+    },
+    {
+     "name": "T",
+     "type": "string",
+     "description": "The assigned ticker of the index."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix MS."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "admins",
+   "title": "Admin & FLEX Options",
+   "prefix": "AD",
+   "param": "exchange_id",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/options"
+   },
+   "description": "Stream real-time administrative (admin) messages for options via WebSocket, including OPRA FLEX trade notifications. Each message delivers the raw administrative text along with its exchange, sequence number, and nanosecond SIP timestamp.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: AD",
+     "description": "The event type."
+    },
+    {
+     "name": "i",
+     "type": "string",
+     "description": "The unique identifier for this admin message, composed of the SIP timestamp and the sequence number (e.g., \"1793911442930568079-4043826282\")."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "m",
+     "type": "string",
+     "description": "The administrative message text as distributed by OPRA."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The SIP timestamp in Unix nanoseconds."
+    },
+    {
+     "name": "q",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which admin events happened. These are increasing and unique, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11)."
+    },
+    {
+     "name": "rt",
+     "type": "boolean",
+     "description": "Whether this message is a retransmission (a replay of a previously sent message, e.g., during gap recovery), rather than an original real-time message. Only present, and set to true, when it is a retransmission; it is omitted otherwise."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "aggregates-per-minute",
+   "title": "Aggregates (Per Minute)",
+   "prefix": "AM",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/options",
+    "real-time": "wss://socket.massive.com/options"
+   },
+   "description": "Stream minute-by-minute aggregated OHLC (Open, High, Low, Close) and volume data for a specified options contract via WebSocket. These aggregates are updated continuously in Eastern Time (ET). Each bar is constructed solely from qualifying trades that meet specific conditions; if no eligible trades occur within a given minute, no bar is emitted. By delivering an ongoing feed of updated market snapshots, this endpoint enables users to closely monitor intraday price movements, enhance trading strategies, and support live data visualizations in the options market.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: AM",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given option contract."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The tick volume."
+    },
+    {
+     "name": "av",
+     "type": "integer",
+     "description": "Today's accumulated volume."
+    },
+    {
+     "name": "op",
+     "type": "number",
+     "description": "Today's official opening price."
+    },
+    {
+     "name": "vw",
+     "type": "number",
+     "description": "The tick's volume weighted average price."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening tick price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing tick price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest tick price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest tick price for this aggregate window."
+    },
+    {
+     "name": "a",
+     "type": "number",
+     "description": "Today's volume weighted average price."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The average trade size for this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "aggregates-per-second",
+   "title": "Aggregates (Per Second)",
+   "prefix": "A",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/options",
+    "real-time": "wss://socket.massive.com/options"
+   },
+   "description": "Stream second-by-second aggregated OHLC (Open, High, Low, Close) and volume data for a specified options contract via WebSocket. These aggregates are updated continuously in Eastern Time (ET). Each bar is constructed solely from qualifying trades that meet specific conditions; if no eligible trades occur within a given minute, no bar is emitted. By delivering an ongoing feed of updated market snapshots, this endpoint enables users to closely monitor intraday price movements, enhance trading strategies, and support live data visualizations in the options market.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: A",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given option contract."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The tick volume."
+    },
+    {
+     "name": "av",
+     "type": "integer",
+     "description": "Today's accumulated volume."
+    },
+    {
+     "name": "op",
+     "type": "number",
+     "description": "Today's official opening price."
+    },
+    {
+     "name": "vw",
+     "type": "number",
+     "description": "The tick's volume weighted average price."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening tick price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing tick price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest tick price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest tick price for this aggregate window."
+    },
+    {
+     "name": "a",
+     "type": "number",
+     "description": "Today's volume weighted average price."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The average trade size for this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "fair-market-value",
+   "title": "Fair Market Value",
+   "prefix": "FMV",
+   "param": "ticker",
+   "feeds": {
+    "business": "wss://business.massive.com/options"
+   },
+   "description": "Stream real-time Fair Market Value (FMV) data for a specified options contract via WebSocket. This proprietary metric, available exclusively to Business plan users, provides an algorithmically derived, real-time estimate of an option\u2019s fair market price. By delivering accurate, continuous valuation data, this feed supports more informed options trading decisions, enhanced analytics, and improved risk management.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: FMV",
+     "description": "The event type."
+    },
+    {
+     "name": "fmv",
+     "type": "number",
+     "description": "Fair market value is only available on Business plans. It is our proprietary algorithm to generate a real-time, accurate, fair market value of a tradable security. For more information, contact us."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given security."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The nanosecond timestamp."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "quotes",
+   "title": "Quotes",
+   "prefix": "Q",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/options",
+    "real-time": "wss://socket.massive.com/options"
+   },
+   "description": "Stream quote data for specified options contracts via WebSocket. Each message delivers current best bid/ask prices, sizes, and associated metadata as they update, enabling users to monitor dynamic market conditions and inform trading decisions. Due to the high bandwidth and message rates associated with options quotes, users can subscribe to a maximum of 1,000 option contracts per connection.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: Q",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given option contract."
+    },
+    {
+     "name": "bx",
+     "type": "integer",
+     "description": "The bid exchange ID. See Exchanges for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "ax",
+     "type": "integer",
+     "description": "The ask exchange ID. See Exchanges for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "bp",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "ap",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "bs",
+     "type": "integer",
+     "description": "The bid size."
+    },
+    {
+     "name": "as",
+     "type": "integer",
+     "description": "The ask size."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix MS."
+    },
+    {
+     "name": "q",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11)."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "trades",
+   "title": "Trades",
+   "prefix": "T",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/options",
+    "real-time": "wss://socket.massive.com/options"
+   },
+   "description": "Stream tick-level trade data for option contracts via WebSocket. Each message delivers key trade details (price, size, exchange, conditions, and timestamps) as they occur, enabling users to track market activity, power live dashboards, and inform rapid decision-making.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: T",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given option contract."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "p",
+     "type": "number",
+     "description": "The price."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The trade size."
+    },
+    {
+     "name": "c",
+     "type": "array[integer]",
+     "description": "The trade conditions"
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix MS."
+    },
+    {
+     "name": "q",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11)."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "aggregates-per-minute",
+   "title": "Aggregates (Per Minute)",
+   "prefix": "AM",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/stocks",
+    "real-time": "wss://socket.massive.com/stocks"
+   },
+   "description": "Stream minute-by-minute aggregated OHLC (Open, High, Low, Close) and volume data for specified tickers via WebSocket. These aggregates are updated continuously in Eastern Time (ET) and cover pre-market, regular, and after-hours sessions. Each bar is constructed solely from qualifying trades that meet specific conditions; if no eligible trades occur within a given minute, no bar is emitted. By providing a steady flow of aggregate bars, this endpoint enables users to track intraday price movements, refine trading strategies, and power live data visualizations.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: AM",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given stock."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The tick volume."
+    },
+    {
+     "name": "dv",
+     "type": "string",
+     "description": "The tick volume including fractional shares, respresented as a string decimal number"
+    },
+    {
+     "name": "av",
+     "type": "integer",
+     "description": "Today's accumulated volume."
+    },
+    {
+     "name": "dav",
+     "type": "string",
+     "description": "Today's accumulated volume including fractional shares, respresented as a string decimal number"
+    },
+    {
+     "name": "op",
+     "type": "number",
+     "description": "Today's official opening price."
+    },
+    {
+     "name": "vw",
+     "type": "number",
+     "description": "The tick's volume weighted average price."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening tick price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing tick price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest tick price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest tick price for this aggregate window."
+    },
+    {
+     "name": "a",
+     "type": "number",
+     "description": "Today's volume weighted average price."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The average trade size for this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "otc",
+     "type": "boolean",
+     "description": "Whether or not this aggregate is for an OTC ticker. This field will be left off if false."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "aggregates-per-second",
+   "title": "Aggregates (Per Second)",
+   "prefix": "A",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/stocks",
+    "real-time": "wss://socket.massive.com/stocks"
+   },
+   "description": "Stream second-by-second aggregated OHLC (Open, High, Low, Close) and volume data for specified tickers via WebSocket. These aggregates are updated continuously in Eastern Time (ET) and cover pre-market, regular, and after-hours sessions. Each bar is constructed solely from qualifying trades that meet specific conditions; if no eligible trades occur within a given minute, no bar is emitted. By providing a steady flow of aggregate bars, this endpoint enables users to track intraday price movements, refine trading strategies, and power live data visualizations.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: A",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given stock."
+    },
+    {
+     "name": "v",
+     "type": "integer",
+     "description": "The tick volume."
+    },
+    {
+     "name": "dv",
+     "type": "string",
+     "description": "The tick volume including fractional shares, respresented as a string decimal number"
+    },
+    {
+     "name": "av",
+     "type": "integer",
+     "description": "Today's accumulated volume."
+    },
+    {
+     "name": "dav",
+     "type": "string",
+     "description": "Today's accumulated volume including fractional shares, respresented as a string decimal number"
+    },
+    {
+     "name": "op",
+     "type": "number",
+     "description": "Today's official opening price."
+    },
+    {
+     "name": "vw",
+     "type": "number",
+     "description": "The tick's volume weighted average price."
+    },
+    {
+     "name": "o",
+     "type": "number",
+     "description": "The opening tick price for this aggregate window."
+    },
+    {
+     "name": "c",
+     "type": "number",
+     "description": "The closing tick price for this aggregate window."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The highest tick price for this aggregate window."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The lowest tick price for this aggregate window."
+    },
+    {
+     "name": "a",
+     "type": "number",
+     "description": "Today's volume weighted average price."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The average trade size for this aggregate window."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The start timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "e",
+     "type": "integer",
+     "description": "The end timestamp of this aggregate window in Unix Milliseconds."
+    },
+    {
+     "name": "otc",
+     "type": "boolean",
+     "description": "Whether or not this aggregate is for an OTC ticker. This field will be left off if false."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "fair-market-value",
+   "title": "Fair Market Value",
+   "prefix": "FMV",
+   "param": "ticker",
+   "feeds": {
+    "business": "wss://business.massive.com/stocks"
+   },
+   "description": "Stream real-time Fair Market Value (FMV) data for a specified stock ticker via WebSocket. This proprietary metric, available exclusively to Business plan users, provides an algorithmically derived, real-time estimate of a security\u2019s fair market price. By delivering accurate, continuous valuation data, this feed supports informed trading decisions, enhanced analytics, and more effective risk management.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: FMV",
+     "description": "The event type."
+    },
+    {
+     "name": "fmv",
+     "type": "number",
+     "description": "Fair market value is only available on Business plans. It is our proprietary algorithm to generate a real-time, accurate, fair market value of a tradable security. For more information, contact us."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given security."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The nanosecond timestamp."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "imbalances",
+   "title": "Net Order Imbalance (NOI)",
+   "prefix": "NOI",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/stocks"
+   },
+   "description": "Stream real-time Net Order Imbalance (NOI) events for specified stock tickers via WebSocket. Focused on NYSE listed securities, this feed delivers updates on buy and sell order imbalances during scheduled exchange auctions. Typically, at market open (9:30 AM ET) and close (4:00 PM ET), along with indicative clearing prices, paired quantities, and imbalance amounts. Intraday events may also occur during ticker specific halts or mini-auctions, offering insights into liquidity pressures and auction dynamics.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: NOI",
+     "description": "The event type."
+    },
+    {
+     "name": "T",
+     "type": "string",
+     "description": "The ticker symbol for the given stock."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix Ns."
+    },
+    {
+     "name": "at",
+     "type": "integer",
+     "description": "The time that the auction is planned to take place in the format (hour x 100) + minutes in Eastern Standard Time, for example 930 would be 9:30 am EST, and 1600 would be 4:00 pm EST."
+    },
+    {
+     "name": "a",
+     "type": "string",
+     "description": "The auction type. `O` - Early Opening Auction (non-NYSE only) `M` - Core Opening Auction `H` - Reopening Auction (Halt Resume) `C` - Closing Auction `P` - Extreme Closing Imbalance (NYSE only) `R` - Regulatory Closing Imbalance (NYSE only)"
+    },
+    {
+     "name": "i",
+     "type": "integer",
+     "description": "The symbol sequence."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "o",
+     "type": "integer",
+     "description": "The imbalance quantity."
+    },
+    {
+     "name": "p",
+     "type": "integer",
+     "description": "The paired quantity."
+    },
+    {
+     "name": "b",
+     "type": "number",
+     "description": "The book clearing price."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "luld",
+   "title": "Limit Up - Limit Down (LULD)",
+   "prefix": "LULD",
+   "param": "ticker",
+   "feeds": {
+    "real-time": "wss://socket.massive.com/stocks"
+   },
+   "description": "Stream real-time Limit Up - Limit Down (LULD) events for specified stock tickers via WebSocket across multiple U.S. exchanges (including NYSE, Nasdaq, Cboe BZX, NYSE Arca, and NYSE American). Events signal when securities approach or breach dynamic price bands, triggering pauses, halts, or resumptions to curb volatility. Halt and resumption messages (indicators 17 and 18) are only available for NASDAQ listed securities. This high-volume feed provides continuous intraday coverage during regular trading hours, with details on price limits, indicators, and timestamps for proactive market response.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: LULD",
+     "description": "The event type."
+    },
+    {
+     "name": "T",
+     "type": "string",
+     "description": "The ticker symbol for the given stock."
+    },
+    {
+     "name": "h",
+     "type": "number",
+     "description": "The high price."
+    },
+    {
+     "name": "l",
+     "type": "number",
+     "description": "The low price."
+    },
+    {
+     "name": "i",
+     "type": "array[integer]",
+     "description": "The Indicators. See Conditions and Indicators for a glossary (LULD indicators are located near the bottom)."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The tape. (1 = NYSE, 2 = AMEX, 3 = Nasdaq)."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The Timestamp in Unix MS."
+    },
+    {
+     "name": "q",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which message events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11)."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "quotes",
+   "title": "Quotes",
+   "prefix": "Q",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/stocks",
+    "real-time": "wss://socket.massive.com/stocks"
+   },
+   "description": "Stream NBBO (National Best Bid and Offer) quote data for stock tickers via WebSocket. Each message provides the current best bid/ask prices, sizes, and related metadata as they update, allowing users to monitor evolving market conditions, inform trading decisions, and maintain responsive, data-driven applications.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: Q",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given stock."
+    },
+    {
+     "name": "bx",
+     "type": "integer",
+     "description": "The bid exchange ID. May be omitted when there is no bid (see bp)."
+    },
+    {
+     "name": "bp",
+     "type": "number",
+     "description": "The bid price. Omitted, together with bs, when there is no bid (a one-sided or empty market). This is most common around the 4:00 AM ET pre-market open, but can occur at any time."
+    },
+    {
+     "name": "bs",
+     "type": "integer",
+     "description": "The bid size. This represents the number of shares buyers are bidding for at the given bid price. Omitted when there is no bid (see bp)."
+    },
+    {
+     "name": "ax",
+     "type": "integer",
+     "description": "The ask exchange ID. May be omitted when there is no ask (see ap)."
+    },
+    {
+     "name": "ap",
+     "type": "number",
+     "description": "The ask price. Omitted, together with as, when there is no ask (a one-sided or empty market). This is most common around the 4:00 AM ET pre-market open, but can occur at any time."
+    },
+    {
+     "name": "as",
+     "type": "integer",
+     "description": "The ask size. This represents the number of shares sellers are offering at the given ask price. Omitted when there is no ask (see ap)."
+    },
+    {
+     "name": "c",
+     "type": "integer",
+     "description": "The condition."
+    },
+    {
+     "name": "i",
+     "type": "array[integer]",
+     "description": "The indicators. For more information, see our glossary of [Conditions and Indicators](https://massive.com/glossary/us/stocks/conditions-indicators)."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The SIP timestamp in Unix MS."
+    },
+    {
+     "name": "pt",
+     "type": "integer",
+     "description": "Participant timestamp. The time the quote was generated at the exchange, in milliseconds epoch. Typically \u2264 t (SIP timestamp) due to SIP processing latency. Omitted on SIP-generated quotes (condition 82), which have no originating exchange participant."
+    },
+    {
+     "name": "q",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which quote events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The tape. (1 = NYSE, 2 = AMEX, 3 = Nasdaq)."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "trades",
+   "title": "Trades",
+   "prefix": "T",
+   "param": "ticker",
+   "feeds": {
+    "delayed": "wss://delayed.massive.com/stocks",
+    "real-time": "wss://socket.massive.com/stocks"
+   },
+   "description": "Stream tick-level trade data for stock tickers via WebSocket. Each message delivers key trade details (price, size, exchange, conditions, and timestamps) as they occur, enabling users to track market activity, power live dashboards, and inform rapid decision-making.",
+   "fields": [
+    {
+     "name": "ev",
+     "type": "enum: T",
+     "description": "The event type."
+    },
+    {
+     "name": "sym",
+     "type": "string",
+     "description": "The ticker symbol for the given stock."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "i",
+     "type": "string",
+     "description": "The trade ID."
+    },
+    {
+     "name": "z",
+     "type": "integer",
+     "description": "The tape. (1 = NYSE, 2 = AMEX, 3 = Nasdaq)."
+    },
+    {
+     "name": "p",
+     "type": "number",
+     "description": "The price."
+    },
+    {
+     "name": "s",
+     "type": "integer",
+     "description": "The trade size."
+    },
+    {
+     "name": "ds",
+     "type": "string",
+     "description": "The trade size including fractional shares, respresented as a string"
+    },
+    {
+     "name": "c",
+     "type": "array[integer]",
+     "description": "The trade conditions. See Conditions and Indicators for Massive's trade conditions glossary."
+    },
+    {
+     "name": "t",
+     "type": "integer",
+     "description": "The SIP timestamp in Unix MS."
+    },
+    {
+     "name": "pt",
+     "type": "integer",
+     "description": "Participant timestamp. The time the trade occurred at the exchange or TRF, in milliseconds epoch. Typically \u2264 t (SIP timestamp) due to SIP processing latency, though trades reported through a TRF may occasionally carry a pt up to 1ms after t. Omitted on OTC trades reported through the FINRA ORF (exchange 62), which have no participant timestamp."
+    },
+    {
+     "name": "q",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which message events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11)."
+    },
+    {
+     "name": "trfi",
+     "type": "integer",
+     "description": "The ID for the Trade Reporting Facility where the trade took place."
+    },
+    {
+     "name": "trft",
+     "type": "integer",
+     "description": "The TRF (Trade Reporting Facility) Timestamp in Unix MS. This is the timestamp of when the trade reporting facility received this trade."
+    }
+   ]
+  }
+ ],
+ "datasets": [
+  {
+   "market": "crypto",
+   "name": "day-aggregates",
+   "title": "Day Aggregates",
+   "docs_path": "/crypto/day-aggregates",
+   "s3_prefix": "global_crypto/day_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per day granularity across an expansive set of crypto pairings as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "crypto",
+   "name": "minute-aggregates",
+   "title": "Minute Aggregates",
+   "docs_path": "/crypto/minute-aggregates",
+   "s3_prefix": "global_crypto/minute_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per minute granularity across an expansive set of crypto pairings as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "crypto",
+   "name": "trades",
+   "title": "Trades",
+   "docs_path": "/crypto/trades",
+   "s3_prefix": "global_crypto/trades_v1/",
+   "description": "Tick-level trades with nanosecond timestamps across an expansive set of crypto pairings, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "conditions",
+     "type": "integer",
+     "description": "A list of condition codes. If there are multiple conditions, they will appear in quotations, separated by commas. See Trade Conditions (https://massive.com/knowledge-base/article/stock-trade-conditions) for Massive\u2019s definitions of each condition."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/crypto/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "description": "The Trade ID which uniquely identifies a trade. These are unique per combination of ticker, exchange, and TRF. For example: A trade for AAPL executed on NYSE and a trade for AAPL executed on NASDAQ could potentially have the same Trade ID."
+    },
+    {
+     "name": "participant_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy Participant/Exchange Unix Timestamp. This is the timestamp of when the trade was actually generated at the exchange."
+    },
+    {
+     "name": "price",
+     "type": "number",
+     "description": "The price of the trade. This is the actual dollar value per whole share of this trade. A trade of 100 shares with a price of $2.00 would be worth a total dollar value of $200.00."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "description": "The size of a trade (also known as volume)."
+    }
+   ]
+  },
+  {
+   "market": "forex",
+   "name": "day-aggregates",
+   "title": "Day Aggregates",
+   "docs_path": "/forex/day-aggregates",
+   "s3_prefix": "global_forex/day_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per day granularity for over 1,750+ currency pairs, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "forex",
+   "name": "minute-aggregates",
+   "title": "Minute Aggregates",
+   "docs_path": "/forex/minute-aggregates",
+   "s3_prefix": "global_forex/minute_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per minute granularity for over 1,750+ currency pairs, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "forex",
+   "name": "quotes",
+   "title": "Quotes",
+   "docs_path": "/forex/quotes",
+   "s3_prefix": "global_forex/quotes_v1/",
+   "description": "Global foreign exchange rate quotes from major institutions for over 1,750+ currency pairs, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "ask_exchange",
+     "type": "integer",
+     "description": "The ask exchange ID."
+    },
+    {
+     "name": "ask_price",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "bid_exchange",
+     "type": "integer",
+     "description": "The bid exchange ID."
+    },
+    {
+     "name": "bid_price",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "participant_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy Participant/Exchange Unix Timestamp. This is the timestamp of when the quote was actually generated at the exchange."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "minute-aggregates-cbot",
+   "title": "Minute Aggregates - CBOT",
+   "docs_path": "/futures/minute-aggregates/cbot",
+   "s3_prefix": "us_futures_cbot/minute_aggs_v1/",
+   "description": "Candlestick data for CBOT futures with minute-by-minute open, high, low, close, and volume aggregated from all trades.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "minute-aggregates-cme",
+   "title": "Minute Aggregates - CME",
+   "docs_path": "/futures/minute-aggregates/cme",
+   "s3_prefix": "us_futures_cme/minute_aggs_v1/",
+   "description": "Candlestick data for CME futures with minute-by-minute open, high, low, close, and volume aggregated from all trades.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "minute-aggregates-comex",
+   "title": "Minute Aggregates - COMEX",
+   "docs_path": "/futures/minute-aggregates/comex",
+   "s3_prefix": "us_futures_comex/minute_aggs_v1/",
+   "description": "Candlestick data for COMEX futures with minute-by-minute open, high, low, close, and volume aggregated from all trades.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "minute-aggregates-nymex",
+   "title": "Minute Aggregates - NYMEX",
+   "docs_path": "/futures/minute-aggregates/nymex",
+   "s3_prefix": "us_futures_nymex/minute_aggs_v1/",
+   "description": "Candlestick data for NYMEX futures with minute-by-minute open, high, low, close, and volume aggregated from all trades.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "quotes-cbot",
+   "title": "Quotes Aggregates - CBOT",
+   "docs_path": "/futures/quotes/cbot",
+   "s3_prefix": "us_futures_cbot/quotes_v1/",
+   "description": "Top-of-book quotes with nanosecond timestamps for CBOT futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ask_timestamp",
+     "type": "integer",
+     "description": "The time when the ask price was submitted to the exchange."
+    },
+    {
+     "name": "ask_price",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "ask_size",
+     "type": "number",
+     "description": "The ask size. This represents the number of futures contracts available at the given ask price. An ask size of 2 means there are 2 contracts available to purchase at the given ask price."
+    },
+    {
+     "name": "bid_timestamp",
+     "type": "integer",
+     "description": "The time when the bid price was submitted to the exchange."
+    },
+    {
+     "name": "bid_price",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "bid_size",
+     "type": "number",
+     "description": "The bid size. This represents the number of futures contracts available at the given bid price. A bid size of 2 means there are 2 contracts available to purchase at the given bid price."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The unique sequence number assigned to this quote by the exchange."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the quote was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "quotes-cme",
+   "title": "Quotes Aggregates - CME",
+   "docs_path": "/futures/quotes/cme",
+   "s3_prefix": "us_futures_cme/quotes_v1/",
+   "description": "Top-of-book quotes with nanosecond timestamps for CME futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ask_timestamp",
+     "type": "integer",
+     "description": "The time when the ask price was submitted to the exchange."
+    },
+    {
+     "name": "ask_price",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "ask_size",
+     "type": "number",
+     "description": "The ask size. This represents the number of futures contracts available at the given ask price. An ask size of 2 means there are 2 contracts available to purchase at the given ask price."
+    },
+    {
+     "name": "bid_timestamp",
+     "type": "integer",
+     "description": "The time when the bid price was submitted to the exchange."
+    },
+    {
+     "name": "bid_price",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "bid_size",
+     "type": "number",
+     "description": "The bid size. This represents the number of futures contracts available at the given bid price. A bid size of 2 means there are 2 contracts available to purchase at the given bid price."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The unique sequence number assigned to this quote by the exchange."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the quote was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "quotes-comex",
+   "title": "Quotes Aggregates - COMEX",
+   "docs_path": "/futures/quotes/comex",
+   "s3_prefix": "us_futures_comex/quotes_v1/",
+   "description": "Top-of-book quotes with nanosecond timestamps for COMEX futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ask_timestamp",
+     "type": "integer",
+     "description": "The time when the ask price was submitted to the exchange."
+    },
+    {
+     "name": "ask_price",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "ask_size",
+     "type": "number",
+     "description": "The ask size. This represents the number of futures contracts available at the given ask price. An ask size of 2 means there are 2 contracts available to purchase at the given ask price."
+    },
+    {
+     "name": "bid_timestamp",
+     "type": "integer",
+     "description": "The time when the bid price was submitted to the exchange."
+    },
+    {
+     "name": "bid_price",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "bid_size",
+     "type": "number",
+     "description": "The bid size. This represents the number of futures contracts available at the given bid price. A bid size of 2 means there are 2 contracts available to purchase at the given bid price."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The unique sequence number assigned to this quote by the exchange."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the quote was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "quotes-nymex",
+   "title": "Quotes Aggregates - NYMEX",
+   "docs_path": "/futures/quotes/nymex",
+   "s3_prefix": "us_futures_nymex/quotes_v1/",
+   "description": "Top-of-book quotes with nanosecond timestamps for NYMEX futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ask_timestamp",
+     "type": "integer",
+     "description": "The time when the ask price was submitted to the exchange."
+    },
+    {
+     "name": "ask_price",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "ask_size",
+     "type": "number",
+     "description": "The ask size. This represents the number of futures contracts available at the given ask price. An ask size of 2 means there are 2 contracts available to purchase at the given ask price."
+    },
+    {
+     "name": "bid_timestamp",
+     "type": "integer",
+     "description": "The time when the bid price was submitted to the exchange."
+    },
+    {
+     "name": "bid_price",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "bid_size",
+     "type": "number",
+     "description": "The bid size. This represents the number of futures contracts available at the given bid price. A bid size of 2 means there are 2 contracts available to purchase at the given bid price."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The unique sequence number assigned to this quote by the exchange."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the quote was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "session-aggregates-cbot",
+   "title": "Session Aggregates - CBOT",
+   "docs_path": "/futures/session-aggregates/cbot",
+   "s3_prefix": "us_futures_cbot/session_aggs_v1/",
+   "description": "Candlestick data for CBOT futures with open, high, low, close, and volume aggregated from all trades during each trading session.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "settlement_price",
+     "type": "number",
+     "description": "The official settlement price set by the exchange for the contract at the end of the trading session."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "session-aggregates-cme",
+   "title": "Session Aggregates - CME",
+   "docs_path": "/futures/session-aggregates/cme",
+   "s3_prefix": "us_futures_cme/session_aggs_v1/",
+   "description": "Candlestick data for CME futures with open, high, low, close, and volume aggregated from all trades during each trading session.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "settlement_price",
+     "type": "number",
+     "description": "The official settlement price set by the exchange for the contract at the end of the trading session."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "session-aggregates-comex",
+   "title": "Session Aggregates - COMEX",
+   "docs_path": "/futures/session-aggregates/comex",
+   "s3_prefix": "us_futures_comex/session_aggs_v1/",
+   "description": "Candlestick data for COMEX futures with open, high, low, close, and volume aggregated from all trades during each trading session.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "settlement_price",
+     "type": "number",
+     "description": "The official settlement price set by the exchange for the contract at the end of the trading session."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "session-aggregates-nymex",
+   "title": "Session Aggregates - NYMEX",
+   "docs_path": "/futures/session-aggregates/nymex",
+   "s3_prefix": "us_futures_nymex/session_aggs_v1/",
+   "description": "Candlestick data for NYMEX futures with open, high, low, close, and volume aggregated from all trades during each trading session.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "dollar_volume",
+     "type": "number",
+     "description": "The total dollar volume of the transactions that occurred within the timeframe."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "settlement_price",
+     "type": "number",
+     "description": "The official settlement price set by the exchange for the contract at the end of the trading session."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "trades-cbot",
+   "title": "Trades Aggregates - CBOT",
+   "docs_path": "/futures/trades/cbot",
+   "s3_prefix": "us_futures_cbot/trades_v1/",
+   "description": "Tick-level trades with nanosecond timestamps for CBOT futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "correction",
+     "type": "integer",
+     "description": "The trade correction indicator."
+    },
+    {
+     "name": "price",
+     "type": "number",
+     "description": "The price of the trade. This is the actual dollar value per whole contract of this trade. A trade of 100 contracts with a price of $2.00 would be worth a total dollar value of $200.00."
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "description": "The total number of contracts exchanged between buyers and sellers on a given trade."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the trade was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "trades-cme",
+   "title": "Trades Aggregates - CME",
+   "docs_path": "/futures/trades/cme",
+   "s3_prefix": "us_futures_cme/trades_v1/",
+   "description": "Tick-level trades with nanosecond timestamps for CME futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "correction",
+     "type": "integer",
+     "description": "The trade correction indicator."
+    },
+    {
+     "name": "price",
+     "type": "number",
+     "description": "The price of the trade. This is the actual dollar value per whole contract of this trade. A trade of 100 contracts with a price of $2.00 would be worth a total dollar value of $200.00."
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "description": "The total number of contracts exchanged between buyers and sellers on a given trade."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the trade was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "trades-comex",
+   "title": "Trades Aggregates - COMEX",
+   "docs_path": "/futures/trades/comex",
+   "s3_prefix": "us_futures_comex/trades_v1/",
+   "description": "Tick-level trades with nanosecond timestamps for COMEX futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "correction",
+     "type": "integer",
+     "description": "The trade correction indicator."
+    },
+    {
+     "name": "price",
+     "type": "number",
+     "description": "The price of the trade. This is the actual dollar value per whole contract of this trade. A trade of 100 contracts with a price of $2.00 would be worth a total dollar value of $200.00."
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "description": "The total number of contracts exchanged between buyers and sellers on a given trade."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the trade was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "futures",
+   "name": "trades-nymex",
+   "title": "Trades Aggregates - NYMEX",
+   "docs_path": "/futures/trades/nymex",
+   "s3_prefix": "us_futures_nymex/trades_v1/",
+   "description": "Tick-level trades with nanosecond timestamps for NYMEX futures, delivered as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "correction",
+     "type": "integer",
+     "description": "The trade correction indicator."
+    },
+    {
+     "name": "price",
+     "type": "number",
+     "description": "The price of the trade. This is the actual dollar value per whole contract of this trade. A trade of 100 contracts with a price of $2.00 would be worth a total dollar value of $200.00."
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "description": "The total number of contracts exchanged between buyers and sellers on a given trade."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/futures/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "report_sequence",
+     "type": "integer",
+     "description": "The reporting sequence number."
+    },
+    {
+     "name": "session_end_date",
+     "type": "string",
+     "description": "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "timestamp - integer",
+     "description": "The time when the trade was generated at the exchange to nanosecond precision."
+    }
+   ]
+  },
+  {
+   "market": "indices",
+   "name": "day-aggregates",
+   "title": "Day Aggregates",
+   "docs_path": "/indices/day-aggregates",
+   "s3_prefix": "us_indices/day_aggs_v1/",
+   "description": "Candlestick data for a diverse set indices with daily open, high, low, and close values aggregated from all ticks throughout the day.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "indices",
+   "name": "minute-aggregates",
+   "title": "Minute Aggregates",
+   "docs_path": "/indices/minute-aggregates",
+   "s3_prefix": "us_indices/minute_aggs_v1/",
+   "description": "Candlestick data for a diverse set indices with minute-by-minute open, high, low, and close values aggregated from all ticks throughout the day.",
+   "columns": [
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "indices",
+   "name": "values",
+   "title": "Values",
+   "docs_path": "/indices/values",
+   "s3_prefix": "us_indices/values_v1/",
+   "description": "A daily record of tick-by-tick values for a comprehensive set of indices including S&P, Nasdaq, Dow Jones, and more as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "timestamp",
+     "type": "integer",
+     "description": "The timestamp in Unix MS."
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "description": "The value of the index."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "day-aggregates",
+   "title": "Day Aggregates",
+   "docs_path": "/options/day-aggregates",
+   "s3_prefix": "us_options_opra/day_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per day granularity from all U.S. options markets, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "minute-aggregates",
+   "title": "Minute Aggregates",
+   "docs_path": "/options/minute-aggregates",
+   "s3_prefix": "us_options_opra/minute_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per minute granularity from all U.S. options markets, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "quotes",
+   "title": "Quotes",
+   "docs_path": "/options/quotes",
+   "s3_prefix": "us_options_opra/quotes_v1/",
+   "description": "Top of book quotes with nanosecond timestamps from all U.S. options markets including CBOE, NYSE, and NASDAQ, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "ask_exchange",
+     "type": "integer",
+     "description": "The ask exchange ID."
+    },
+    {
+     "name": "ask_price",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "ask_size",
+     "type": "number",
+     "description": "The ask size. This represents the number of contracts sellers are offering at the given ask price."
+    },
+    {
+     "name": "bid_exchange",
+     "type": "integer",
+     "description": "The bid exchange ID."
+    },
+    {
+     "name": "bid_price",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "bid_size",
+     "type": "number",
+     "description": "The bid size. This represents the number of contracts buyers are bidding for at the given bid price."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which quote events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "sip_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy SIP Unix Timestamp. This is the timestamp of when the SIP received this quote from the exchange which produced it."
+    }
+   ]
+  },
+  {
+   "market": "options",
+   "name": "trades",
+   "title": "Trades",
+   "docs_path": "/options/trades",
+   "s3_prefix": "us_options_opra/trades_v1/",
+   "description": "Tick-level trades with nanosecond timestamps from all U.S. options markets including CBOE, NYSE, and NASDAQ, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "conditions",
+     "type": "integer",
+     "description": "A list of condition codes. If there are multiple conditions, they will appear in quotations, separated by commas. See Trade Conditions (https://massive.com/knowledge-base/article/stock-trade-conditions) for Massive\u2019s definitions of each condition."
+    },
+    {
+     "name": "correction",
+     "type": "integer",
+     "description": "The trade correction indicator."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/stocks/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "price",
+     "type": "number",
+     "description": "The price of the trade. This is the actual dollar value per whole share of this trade. A trade of 100 shares with a price of $2.00 would be worth a total dollar value of $200.00."
+    },
+    {
+     "name": "sip_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy SIP Unix Timestamp. This is the timestamp of when the SIP received this trade from the exchange which produced it."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "description": "The size of a trade (also known as volume)."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "day-aggregates",
+   "title": "Day Aggregates",
+   "docs_path": "/stocks/day-aggregates",
+   "s3_prefix": "us_stocks_sip/day_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per-day granularity across all U.S. equities, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "minute-aggregates",
+   "title": "Minute Aggregates",
+   "docs_path": "/stocks/minute-aggregates",
+   "s3_prefix": "us_stocks_sip/minute_aggs_v1/",
+   "description": "Candlesticks with open, high, low, close, and volume at per minute granularity across all U.S. equities, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "volume",
+     "type": "number",
+     "description": "The trading volume of the symbol in the given time period."
+    },
+    {
+     "name": "open",
+     "type": "number",
+     "description": "The open price for the symbol in the given time period."
+    },
+    {
+     "name": "close",
+     "type": "number",
+     "description": "The close price for the symbol in the given time period."
+    },
+    {
+     "name": "high",
+     "type": "number",
+     "description": "The highest price for the symbol in the given time period."
+    },
+    {
+     "name": "low",
+     "type": "number",
+     "description": "The lowest price for the symbol in the given time period."
+    },
+    {
+     "name": "window_start",
+     "type": "timestamp - integer",
+     "description": "The Unix nanosecond timestamp for the start of the aggregate window."
+    },
+    {
+     "name": "transactions",
+     "type": "integer",
+     "description": "The number of transactions in the aggregate window."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "quotes",
+   "title": "Quotes",
+   "docs_path": "/stocks/quotes",
+   "s3_prefix": "us_stocks_sip/quotes_v1/",
+   "description": "Top of book quotes with nanosecond timestamps from all major U.S. exchanges and darkpools, including NYSE, Nasdaq, Cboe, Finra, and more, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "ask_exchange",
+     "type": "integer",
+     "description": "The ask exchange ID."
+    },
+    {
+     "name": "ask_price",
+     "type": "number",
+     "description": "The ask price."
+    },
+    {
+     "name": "ask_size",
+     "type": "number",
+     "description": "The ask size. This represents the number of shares sellers are offering at the given ask price."
+    },
+    {
+     "name": "bid_exchange",
+     "type": "integer",
+     "description": "The bid exchange ID."
+    },
+    {
+     "name": "bid_price",
+     "type": "number",
+     "description": "The bid price."
+    },
+    {
+     "name": "bid_size",
+     "type": "number",
+     "description": "The bid size. This represents the number of shares buyers are bidding for at the given bid price."
+    },
+    {
+     "name": "conditions",
+     "type": "integer",
+     "description": "A list of condition codes. If there are multiple conditions, they will appear in quotations, separated by commas."
+    },
+    {
+     "name": "indicators",
+     "type": "integer",
+     "description": "A list of indicator codes. If there are multiple indicators, they will appear in quotations, separated by commas."
+    },
+    {
+     "name": "participant_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy Participant/Exchange Unix Timestamp. This is the timestamp of when the quote was actually generated at the exchange."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which quote events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "sip_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy SIP Unix Timestamp. This is the timestamp of when the SIP received this quote from the exchange which produced it."
+    },
+    {
+     "name": "tape",
+     "type": "integer",
+     "description": "There are 3 tapes which define which exchange the ticker is listed on. These are integers in our objects which represent the letter of the alphabet. Eg: 1 = A, 2 = B, 3 = C.Tape A is NYSE listed securitiesTape B is NYSE ARCA / NYSE AmericanTape C is NASDAQ"
+    },
+    {
+     "name": "trf_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy TRF (Trade Reporting Facility) Unix Timestamp. This is the timestamp of when the trade reporting facility received this quote."
+    }
+   ]
+  },
+  {
+   "market": "stocks",
+   "name": "trades",
+   "title": "Trades",
+   "docs_path": "/stocks/trades",
+   "s3_prefix": "us_stocks_sip/trades_v1/",
+   "description": "Tick level nanosecond timestamped trade data from all major U.S. exchanges and darkpools including NYSE, Nasdaq, Cboe, Finra, and more, made available as a daily downloadable S3 file.",
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "string",
+     "description": "The exchange symbol that this item is traded under."
+    },
+    {
+     "name": "conditions",
+     "type": "integer",
+     "description": "A list of condition codes. If there are multiple conditions, they will appear in quotations, separated by commas. See Trade Conditions (https://massive.com/knowledge-base/article/stock-trade-conditions) for Massive\u2019s definitions of each condition."
+    },
+    {
+     "name": "correction",
+     "type": "integer",
+     "description": "The trade correction indicator."
+    },
+    {
+     "name": "exchange",
+     "type": "integer",
+     "description": "The exchange ID. See Exchanges (https://massive.com/docs/rest/stocks/market-operations/exchanges) for Massive's mapping of exchange IDs."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "description": "The Trade ID which uniquely identifies a trade. These are unique per combination of ticker, exchange, and TRF. For example: A trade for AAPL executed on NYSE and a trade for AAPL executed on NASDAQ could potentially have the same Trade ID."
+    },
+    {
+     "name": "participant_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy Participant/Exchange Unix Timestamp. This is the timestamp of when the trade was actually generated at the exchange."
+    },
+    {
+     "name": "price",
+     "type": "number",
+     "description": "The price of the trade. This is the actual dollar value per whole share of this trade. A trade of 100 shares with a price of $2.00 would be worth a total dollar value of $200.00."
+    },
+    {
+     "name": "sequence_number",
+     "type": "integer",
+     "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be sequential (e.g., 1, 2, 6, 9, 10, 11). Values reset after each trading session/day."
+    },
+    {
+     "name": "sip_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy SIP Unix Timestamp. This is the timestamp of when the SIP received this trade from the exchange which produced it."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "description": "The size of a trade (also known as volume)."
+    },
+    {
+     "name": "tape",
+     "type": "integer",
+     "description": "There are 3 tapes which define which exchange the ticker is listed on. These are integers in our objects which represent the letter of the alphabet. Eg: 1 = A, 2 = B, 3 = C.Tape A is NYSE listed securitiesTape B is NYSE ARCA / NYSE AmericanTape C is NASDAQ"
+    },
+    {
+     "name": "trf_id",
+     "type": "integer",
+     "description": "The ID for the Trade Reporting Facility where the trade took place."
+    },
+    {
+     "name": "trf_timestamp",
+     "type": "integer",
+     "description": "The nanosecond accuracy TRF (Trade Reporting Facility) Unix Timestamp. This is the timestamp of when the trade reporting facility received this trade."
+    }
+   ]
+  }
+ ]
+}

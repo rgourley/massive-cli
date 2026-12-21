@@ -1,0 +1,5 @@
+args: stocks aggregates AAPL 1 day 2026-11-02 2026-11-06 --sort sideways --base-url BASE_URL
+exit: 2
+-- stdout --
+-- stderr --
+error: --sort "sideways" is not an allowed value. Run `massive stocks bars --help`.

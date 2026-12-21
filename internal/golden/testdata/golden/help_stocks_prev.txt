@@ -1,0 +1,35 @@
+args: stocks prev --help
+exit: 0
+-- stdout --
+Previous day's bar.
+
+Get the previous day's open, high, low, and close (OHLC) for the specified stock ticker.
+
+Usage:
+  massive stocks prev STOCKS_TICKER [flags]
+
+Aliases:
+  prev, previous-aggregates, previous-close, previous-day-bar
+
+Examples:
+  massive stocks prev AAPL
+
+Flags:
+      --adjusted             Whether or not the results are adjusted for splits. By default, results are adjusted. Set this to false to get results that are NOT adjusted for splits.
+      --all                  Follow pagination (capped at 1000 unless --max).
+      --api-key string       Override the API key.
+      --as string            Print the request as code: curl, python, or javascript. Send nothing.
+      --base-url string      Override the API base URL. (default "https://api.massive.com")
+      --dry-run              Print the request and a curl command. Send nothing.
+      --every float          Run again every SECONDS until Ctrl-C. On a terminal the screen redraws.
+      --fields string        Comma-separated fields to keep (shrinks output for agents).
+      --filter stringArray   Comparison filter, repeatable, e.g. --filter 'date.gte=2024-01-01'. Operators: gt, gte, lt, lte, any_of.
+  -h, --help                 help for prev
+      --max int              Cap total results (0 = unbounded). Works with or without --all.
+  -o, --output string        Output format: json, table, ndjson, or csv. ndjson prints one record per line. (default "json")
+      --retries int          Retries on HTTP 429, a 5xx status, or a network error. Env: MASSIVE_RETRIES. (default 3)
+
+Global Flags:
+      --error-format string   Error format on stderr: text or json. Default: MASSIVE_ERROR_FORMAT, else text.
+      --profile string        Stored credentials to use. Default: MASSIVE_PROFILE, else the default profile.
+-- stderr --

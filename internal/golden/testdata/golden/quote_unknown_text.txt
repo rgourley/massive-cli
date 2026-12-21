@@ -1,0 +1,6 @@
+args: quote NVIDEA --base-url BASE_URL
+exit: 2
+-- stdout --
+-- stderr --
+error: NVIDEA is not a ticker. Did you mean NVDA (Nvidia Corp)? Other matches: NVDX, NVDQ, NVPS. Run `massive find nvidea` for more.
+Usage: massive quote SYMBOL... [flags]

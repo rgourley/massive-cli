@@ -1,0 +1,89 @@
+# GoReleaser builds the `massive` binary for each platform and publishes it.
+# `goreleaser release --snapshot --clean` builds everything locally with no upload.
+# A real release runs on a version tag. It needs GITHUB_TOKEN with write access
+# to the tap and bucket repositories named below.
+version: 2
+
+project_name: massive
+
+before:
+  hooks:
+    - go test ./...
+
+builds:
+  - main: ./cmd/massive
+    binary: massive
+    env: [CGO_ENABLED=0]
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: ["-s -w -X github.com/rgourley/massive-cli/internal/core.Version={{.Version}}"]
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: checksums.txt
+
+# A tag such as v0.1.0-rc.1 makes a GitHub pre-release. A pre-release does not
+# update Homebrew, Scoop, or the Docker latest tag, so testers can try it
+# before users get it.
+release:
+  prerelease: auto
+
+# An SBOM (SPDX JSON, made with syft) for each archive.
+sboms:
+  - artifacts: archive
+
+# Keyless cosign signature of the checksums file. The checksums cover every
+# archive, so one signature verifies them all. In CI the signature carries the
+# identity of the release workflow.
+signs:
+  - cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args: ["sign-blob", "--bundle=${signature}", "${artifact}", "--yes"]
+
+# Keyless cosign signature of each image.
+docker_signs:
+  - artifacts: all
+    args: ["sign", "${artifact}@${digest}", "--yes"]
+
+# brew install <owner>/tap/massive
+# The binary is not signed or notarized, so the hook removes the quarantine
+# flag that Homebrew sets on a cask. Without it, Gatekeeper blocks the first run.
+homebrew_casks:
+  - name: massive
+    repository:
+      owner: rgourley
+      name: homebrew-tap
+      token: "{{ .Env.PACKAGES_TOKEN }}"
+    skip_upload: auto
+    homepage: https://github.com/rgourley/massive-cli
+    description: Unofficial command-line tool for the Massive market data API
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/massive"]
+          end
+
+# scoop bucket add massive https://github.com/<owner>/scoop-bucket; scoop install massive
+scoops:
+  - name: massive
+    repository:
+      owner: rgourley
+      name: scoop-bucket
+      token: "{{ .Env.PACKAGES_TOKEN }}"
+    skip_upload: auto
+    homepage: https://github.com/rgourley/massive-cli
+    description: Unofficial command-line tool for the Massive market data API
+
+# docker run --rm -e MASSIVE_API_KEY ghcr.io/<owner>/massive get /v2/aggs/ticker/AAPL/prev
+dockers_v2:
+  - images: ["ghcr.io/rgourley/massive"]
+    tags: ["{{.Version}}", "{{ if not .Prerelease }}latest{{ end }}"]
+    dockerfile: Dockerfile

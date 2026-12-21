@@ -1,0 +1,55 @@
+args: find nvidea --base-url BASE_URL
+exit: 0
+-- stdout --
+[
+  {
+    "ticker": "NVDA",
+    "name": "Nvidia Corp",
+    "market": "stocks",
+    "primary_exchange": "XNAS",
+    "type": "CS"
+  },
+  {
+    "ticker": "NVDX",
+    "name": "T-Rex 2X Long NVIDIA Daily Target ETF",
+    "market": "stocks",
+    "primary_exchange": "BATS",
+    "type": "ETF"
+  },
+  {
+    "ticker": "NVDQ",
+    "name": "T-Rex 2X Inverse NVIDIA Daily Target ETF",
+    "market": "stocks",
+    "primary_exchange": "BATS",
+    "type": "ETF"
+  },
+  {
+    "ticker": "NVPS",
+    "name": "PurePlay Nvidia Ecosystem Picks & Shovels Index ETF",
+    "market": "stocks",
+    "primary_exchange": "XNAS",
+    "type": "ETF"
+  },
+  {
+    "ticker": "I:NVDACW",
+    "name": "Cboe NVIDIA Call Writing Index",
+    "market": "indices",
+    "primary_exchange": "",
+    "type": ""
+  },
+  {
+    "ticker": "I:NVDADI",
+    "name": "Cboe NVIDIA Defined Income Index",
+    "market": "indices",
+    "primary_exchange": "",
+    "type": ""
+  },
+  {
+    "ticker": "I:NVDAIO",
+    "name": "Cboe NVIDIA Income Only Index",
+    "market": "indices",
+    "primary_exchange": "",
+    "type": ""
+  }
+]
+-- stderr --

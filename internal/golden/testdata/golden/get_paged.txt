@@ -1,0 +1,29 @@
+args: get /v3/reference/tickers -p limit=2 --all --max 5 --fields ticker --base-url BASE_URL
+exit: 0
+-- stdout --
+{
+  "results": [
+    {
+      "ticker": "A"
+    },
+    {
+      "ticker": "AA"
+    },
+    {
+      "ticker": "AAA"
+    },
+    {
+      "ticker": "AAAA"
+    },
+    {
+      "ticker": "AAAB"
+    }
+  ],
+  "status": "OK",
+  "request_id": "scrubbed",
+  "count": 5,
+  "next_url": null,
+  "truncated": true
+}
+-- stderr --
+note: stopped at 5 records; more exist. Pass --all, and --max 0 for no cap.

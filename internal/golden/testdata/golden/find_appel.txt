@@ -1,0 +1,62 @@
+args: find appel --base-url BASE_URL
+exit: 0
+-- stdout --
+[
+  {
+    "ticker": "AAPL",
+    "name": "Apple Inc.",
+    "market": "stocks",
+    "primary_exchange": "XNAS",
+    "type": "CS"
+  },
+  {
+    "ticker": "APLE",
+    "name": "Apple Hospitality REIT, Inc.",
+    "market": "stocks",
+    "primary_exchange": "XNYS",
+    "type": "CS"
+  },
+  {
+    "ticker": "AAPX",
+    "name": "T-Rex 2X Long Apple Daily Target ETF",
+    "market": "stocks",
+    "primary_exchange": "BATS",
+    "type": "ETF"
+  },
+  {
+    "ticker": "AAPY",
+    "name": "Kurv Yield Premium Strategy Apple (AAPL) ETF",
+    "market": "stocks",
+    "primary_exchange": "BATS",
+    "type": "ETF"
+  },
+  {
+    "ticker": "I:VXAPL",
+    "name": "VXAPL (Cboe APPLE VIX)",
+    "market": "indices",
+    "primary_exchange": "",
+    "type": ""
+  },
+  {
+    "ticker": "I:AAPLCW",
+    "name": "Cboe Apple Call Writing Index",
+    "market": "indices",
+    "primary_exchange": "",
+    "type": ""
+  },
+  {
+    "ticker": "I:AAPLDI",
+    "name": "Cboe Apple Defined Income Index",
+    "market": "indices",
+    "primary_exchange": "",
+    "type": ""
+  },
+  {
+    "ticker": "I:AAPLIO",
+    "name": "Cboe Apple Income Only Index",
+    "market": "indices",
+    "primary_exchange": "",
+    "type": ""
+  }
+]
+-- stderr --

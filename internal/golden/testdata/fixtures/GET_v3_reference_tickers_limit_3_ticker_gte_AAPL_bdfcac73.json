@@ -1,0 +1,53 @@
+{
+  "request": "GET /v3/reference/tickers?limit=3\u0026ticker.gte=AAPL",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "XNAS",
+        "type": "CS",
+        "active": true,
+        "currency_name": "usd",
+        "cik": "0000320193",
+        "composite_figi": "BBG000B9XRY4",
+        "share_class_figi": "BBG001S5N8V8",
+        "last_updated_utc": "2026-12-04T07:09:19.083347074Z"
+      },
+      {
+        "ticker": "AAPR",
+        "name": "Innovator Equity Defined Protection ETF - 2 Yr to April 2028",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "BATS",
+        "type": "ETF",
+        "active": true,
+        "currency_name": "usd",
+        "cik": "0001415726",
+        "composite_figi": "BBG01M698CQ1",
+        "share_class_figi": "BBG01M698DK5",
+        "last_updated_utc": "2026-12-04T07:09:19.083347505Z"
+      },
+      {
+        "ticker": "AAPT",
+        "name": "ALL AMERICAN PET CO INC",
+        "market": "otc",
+        "locale": "us",
+        "primary_exchange": "OTC Link",
+        "type": "CS",
+        "active": true,
+        "currency_name": "USD",
+        "composite_figi": "BBG000R7ZH35",
+        "share_class_figi": "BBG001SM7HC0",
+        "last_updated_utc": "2024-03-05T09:45:11.881Z"
+      }
+    ],
+    "status": "OK",
+    "request_id": "scrubbed",
+    "count": 3,
+    "next_url": "https://api.massive.com/v3/reference/tickers?cursor=YXA9JTVCJTIyQUFQVCUyMiUyQyUyMm90YyUyMiUyQyUyMjIwMjYtMTItMDMlMjIlNUQmYXM9JTVCJTIyQUFQVCUyMiU1RCZsaW1pdD0zJnNvcnQ9dGlja2VyJnRpY2tlci5ndGU9QUFQTA"
+  }
+}

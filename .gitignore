@@ -1,0 +1,12 @@
+# Env / secrets
+.venv/
+.env
+*.key
+
+# Local spec cache (refreshed at runtime)
+/.massive-cache/
+
+.DS_Store
+
+/massive
+/dist/

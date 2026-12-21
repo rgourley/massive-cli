@@ -1,0 +1,24 @@
+args: reference tickers --filter ticker.gte=AAPL --limit 3 --fields ticker,name --base-url BASE_URL
+exit: 0
+-- stdout --
+{
+  "results": [
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc."
+    },
+    {
+      "ticker": "AAPR",
+      "name": "Innovator Equity Defined Protection ETF - 2 Yr to April 2028"
+    },
+    {
+      "ticker": "AAPT",
+      "name": "ALL AMERICAN PET CO INC"
+    }
+  ],
+  "status": "OK",
+  "request_id": "scrubbed",
+  "count": 3,
+  "next_url": "BASE_URL/v3/reference/tickers?cursor=YXA9JTVCJTIyQUFQVCUyMiUyQyUyMm90YyUyMiUyQyUyMjIwMjYtMTItMDMlMjIlNUQmYXM9JTVCJTIyQUFQVCUyMiU1RCZsaW1pdD0zJnNvcnQ9dGlja2VyJnRpY2tlci5ndGU9QUFQTA"
+}
+-- stderr --

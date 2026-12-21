@@ -1,0 +1,9 @@
+{
+  "request": "GET /v3/reference/tickers/NVIDEA",
+  "status": 404,
+  "body": {
+    "status": "NOT_FOUND",
+    "request_id": "scrubbed",
+    "message": "Ticker not found."
+  }
+}

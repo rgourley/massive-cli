@@ -1,0 +1,21 @@
+args: quote AAPL -o json --base-url BASE_URL
+exit: 0
+-- stdout --
+[
+  {
+    "symbol": "AAPL",
+    "name": "Apple Inc.",
+    "type": "stocks",
+    "last": 347.79,
+    "change": 0.627,
+    "change_percent": 0.181,
+    "high": 350.768,
+    "low": 345.822,
+    "volume": 11535044.0,
+    "as_of": 1796401308579,
+    "source": "trade",
+    "timeframe": "DELAYED",
+    "market_status": "open"
+  }
+]
+-- stderr --

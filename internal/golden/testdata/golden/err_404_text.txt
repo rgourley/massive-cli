@@ -1,0 +1,5 @@
+args: get /v3/reference/tickers/NOSUCHTICKERZZ --base-url BASE_URL
+exit: 1
+-- stdout --
+-- stderr --
+error: HTTP 404: Ticker not found. (request_id scrubbed)

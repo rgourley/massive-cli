@@ -1,0 +1,39 @@
+{
+  "request": "GET /v3/reference/tickers?cursor=YXA9JTVCJTIyQUFBQSUyMiUyQyUyMnN0b2NrcyUyMiUyQyUyMjIwMjYtMTItMDMlMjIlNUQmYXM9JTVCJTIyQUFBQSUyMiU1RCZsaW1pdD0yJnNvcnQ9dGlja2Vy",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "ticker": "AAAB",
+        "name": "Corgi FTSE Aaa-A Intermediate Corporate Bond ETF",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "BATS",
+        "type": "ETF",
+        "active": true,
+        "currency_name": "usd",
+        "composite_figi": "BBG025SZ0TV0",
+        "share_class_figi": "BBG025SZ0VS9",
+        "last_updated_utc": "2026-12-04T07:09:19.083343046Z"
+      },
+      {
+        "ticker": "AAAC",
+        "name": "Columbia AAA CLO ETF",
+        "market": "stocks",
+        "locale": "us",
+        "primary_exchange": "ARCX",
+        "type": "ETF",
+        "active": true,
+        "currency_name": "usd",
+        "cik": "0001551950",
+        "composite_figi": "BBG01YZNRVY0",
+        "share_class_figi": "BBG01YZNRWV1",
+        "last_updated_utc": "2026-12-04T07:09:19.083343127Z"
+      }
+    ],
+    "status": "OK",
+    "request_id": "scrubbed",
+    "count": 2,
+    "next_url": "https://api.massive.com/v3/reference/tickers?cursor=YXA9JTVCJTIyQUFBQyUyMiUyQyUyMnN0b2NrcyUyMiUyQyUyMjIwMjYtMTItMDMlMjIlNUQmYXM9JTVCJTIyQUFBQzAwMDE1NTE5NTAlMjIlNUQmbGltaXQ9MiZzb3J0PXRpY2tlcg"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "request": "GET /v2/reference/news?limit=3\u0026order=desc\u0026sort=published_utc\u0026ticker=AAPL",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "id": "d41ca6ebd0e745c6afccee6c5321d11266b9123c91ab899dbbbc83eb47a263c9",
+        "publisher": {
+          "name": "The Motley Fool",
+          "homepage_url": "https://www.fool.com/",
+          "logo_url": "https://s3.massive.com/public/assets/news/logos/themotleyfool.svg",
+          "favicon_url": "https://s3.massive.com/public/assets/news/favicons/themotleyfool.ico"
+        },
+        "title": "Apple and Nvidia Can't Make Their Chips Without This Foundry Company. Here's Why Its Stock Could Soar.",
+        "author": "Patrick Sanders",
+        "published_utc": "2026-12-04T12:35:02Z",
+        "article_url": "https://www.fool.com/investing/2026/12/04/apple-and-nvidia-can-t-make-their-chips-without-this-foundry-company-here-s-why-its-stock-could-soar/?source=iedfolrf0000001",
+        "tickers": [
+          "TSM",
+          "NVDA",
+          "AAPL"
+        ],
+        "image_url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F2b939634bdc194883e6c243248c53d2b03cf89a8-2000x1200.jpg\u0026w=1200\u0026op=resize",
+        "description": "The article argues that investors can gain exposure to Apple and Nvidia's AI-driven growth by buying Taiwan Semiconductor Manufacturing (TSMC), the chip foundry that produces chips for both. J.P. Morgan estimates Nvidia will make up 22% of TSMC's 2026 revenue and Apple 16%. TSMC's third-quarter revenue rose 41.2% to $46.7 billion, gross margin improved to 66.4%, and its 2nm process made up 8% of wafer revenue. Analysts expect 38% revenue growth in 2027 and a $590 consensus price target, implying 55% upside. Risks such as Nvidia losing market share are noted, but TSMC's broad customer base is seen as limiting that exposure.",
+        "keywords": [
+          "TSMC",
+          "Taiwan Semiconductor Manufacturing",
+          "Nvidia",
+          "Apple",
+          "AI chips",
+          "semiconductor foundry",
+          "2nm process",
+          "Vera Rubin",
+          "custom AI chips",
+          "consensus price target"
+        ],
+        "insights": [
+          {
+            "ticker": "TSM",
+            "sentiment": "positive",
+            "sentiment_reasoning": "The article cites strong third-quarter revenue growth, expanding gross margins, accelerating 2nm adoption, and analyst expectations of 38% revenue growth and 55% upside in 2027. Its diversified customer base is presented as reducing dependence on Nvidia."
+          },
+          {
+            "ticker": "NVDA",
+            "sentiment": "positive",
+            "sentiment_reasoning": "Nvidia's fiscal Q3 revenue rose 103% to $115.8 billion, and its Vera Rubin platform is described as the fastest product ramp in company history. The article notes possible future market share losses, which keeps the view from being fully bullish on Nvidia itself."
+          },
+          {
+            "ticker": "AAPL",
+            "sentiment": "positive",
+            "sentiment_reasoning": "Apple posted record fiscal 2026 revenue of $478.8 billion and a 12% rise in fourth-quarter revenue, with a base of more than 2.5 billion devices. The article presents its on-device AI strategy as a driver of upgrades, though it is not framed as the primary investment pick."
+          }
+        ]
+      },
+      {
+        "id": "55387323fc3aa3e614004cb0c0b3c5163d35deff0a35f407d39d24878e2af7f9",
+        "publisher": {
+          "name": "Zacks Investment Research",
+          "homepage_url": "https://www.zacks.com/",
+          "logo_url": "https://s3.massive.com/public/assets/news/logos/zacks.png",
+          "favicon_url": "https://s3.massive.com/public/assets/news/favicons/zacks.ico"
+        },
+        "title": "Grab These 4 ETFs to Own Apple Like Warren Buffett",
+        "author": "Na",
+        "published_utc": "2026-12-04T11:08:00Z",
+        "article_url": "https://www.zacks.com/stock/news/3039853/grab-these-4-etfs-to-own-apple-like-warren-buffett?cid=CS-ZC-FT-etf_news_and_commentary-3039853",
+        "tickers": [
+          "AAPL",
+          "BRK.A",
+          "BRK.B",
+          "IYW",
+          "FTEC",
+          "VGT",
+          "XLK",
+          "MSFT",
+          "NVDA"
+        ],
+        "image_url": "https://staticx-tuner.zacks.com/images/articles/main/26/66114.jpg",
+        "description": "Berkshire Hathaway still holds 227.9 million Apple shares worth about $76 billion, its largest position, despite trimming its stake since 2023. Apple's record fiscal 2026 revenue and growing services business support the holding, and the Zacks consensus projects 10.3% revenue growth for fiscal 2027. However, Apple trades near the top of its 52-week range, and the average price target of $344.10 sits slightly below the $346.85 close, implying little upside. The article therefore recommends Apple-heavy ETFs such as IYW, FTEC, VGT and XLK as a way to gain Apple exposure while diversifying single-stock risk.",
+        "keywords": [
+          "Warren Buffett",
+          "Berkshire Hathaway",
+          "Apple",
+          "ETFs",
+          "Apple Intelligence",
+          "Services revenue",
+          "Valuation",
+          "Portfolio diversification",
+          "Technology ETFs",
+          "Zacks consensus estimate"
+        ],
+        "insights": [
+          {
+            "ticker": "AAPL",
+            "sentiment": "positive",
+            "sentiment_reasoning": "Record fiscal 2026 revenue of $478.83 billion, record services revenue, rising EPS, and a growing installed base support strong fundamentals and a projected 10.3% revenue increase for fiscal 2027. Valuation is limited, however, since the stock trades near its 52-week high with the consensus price target implying almost no upside, which keeps the view from being fully bullish."
+          },
+          {
+            "ticker": "BRK.A",
+            "sentiment": "neutral",
+            "sentiment_reasoning": "The article notes Berkshire still holds Apple as its largest position, worth about $76 billion, but it has trimmed roughly three-quarters of that stake since 2023. This mixed picture of continued conviction alongside significant selling supports a neutral stance."
+          },
+          {
+            "ticker": "BRK.B",
+            "sentiment": "neutral",
+            "sentiment_reasoning": "The article notes Berkshire still holds Apple as its largest position, worth about $76 billion, but it has trimmed roughly three-quarters of that stake since 2023. This mixed picture of continued conviction alongside significant selling supports a neutral stance."
+          },
+          {
+            "ticker": "IYW",
+            "sentiment": "positive",
+            "sentiment_reasoning": "The fund has $22.17 billion in net assets, a 37 bps fee, 13% year-to-date gains, and a Zacks ETF Rank #1 (Strong Buy). It offers diversified tech exposure with Apple at 19.24%, making it a favored option in the article."
+          },
+          {
+            "ticker": "FTEC",
+            "sentiment": "positive",
+            "sentiment_reasoning": "With $20.8 billion in net assets, an 8 bps fee, 15.8% year-to-date gains, and a Zacks ETF Rank #1, the fund provides broad information technology exposure with Apple at 17.73%, which the article presents as an attractive, low-cost option."
+          },
+          {
+            "ticker": "VGT",
+            "sentiment": "positive",
+            "sentiment_reasoning": "The fund's $133 billion in net assets, 9 bps fee, 15.7% year-to-date gains, and Zacks ETF Rank #1 make it a strong option, with Apple at 17.68% providing exposure to a large, diversified technology portfolio."
+          },
+          {
+            "ticker": "XLK",
+            "sentiment": "positive",
+            "sentiment_reasoning": "The ETF manages $114.1 billion, charges 8 bps, has gained 16.1% year to date, and holds a Zacks ETF Rank #1. Apple is its top holding at 17.03%, so the article views it as a strong way to gain Apple-linked tech exposure."
+          },
+          {
+            "ticker": "MSFT",
+            "sentiment": "positive",
+            "sentiment_reasoning": "Microsoft is cited as a heavyweight peer that helps diversify ETF holdings, ranking as the second- or third-largest position across the featured funds with weights of roughly 11.8% to 13.4%. It is presented as a sound complementary holding without any specific negative concerns."
+          },
+          {
+            "ticker": "NVDA",
+            "sentiment": "positive",
+            "sentiment_reasoning": "NVIDIA is cited as a heavyweight peer that shares the load in the featured ETFs, ranking as the second- or third-largest holding with weights of roughly 12.2% to 16.95%. The article presents it positively as a significant component of tech exposure."
+          }
+        ]
+      },
+      {
+        "id": "bfb9739adeff968326cf282c69c65a7f47952ddb90490e0a5edd29a78dbbcf70",
+        "publisher": {
+          "name": "The Motley Fool",
+          "homepage_url": "https://www.fool.com/",
+          "logo_url": "https://s3.massive.com/public/assets/news/logos/themotleyfool.svg",
+          "favicon_url": "https://s3.massive.com/public/assets/news/favicons/themotleyfool.ico"
+        },
+        "title": "Is Palantir Still a Millionaire-Maker Stock?",
+        "author": "Justin Pope",
+        "published_utc": "2026-12-04T10:33:02Z",
+        "article_url": "https://www.fool.com/investing/2026/12/04/is-palantir-still-a-millionaire-maker-stock/?source=iedfolrf0000001",
+        "tickers": [
+          "PLTR",
+          "AAPL"
+        ],
+        "image_url": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F59817765811df23869b08e01e02859f46fb22dd5-2400x1600.png\u0026w=1200\u0026op=resize",
+        "description": "Palantir's stock has risen about 17-fold since its 2020 debut at $10, and the company keeps beating Wall Street revenue and earnings expectations, with trailing-12-month revenue growing from about $1.5 billion to nearly $7.3 billion over five years. However, at a $413 billion market cap and roughly 60 times sales, the stock's valuation leaves little margin for error and much of the expected growth is already priced in. Turning a $100,000 stake into $1 million would require a tenfold gain, pushing Palantir to a roughly $4.1 trillion market cap, so the author advises investors to keep expectations in check.",
+        "keywords": [
+          "Palantir",
+          "PLTR",
+          "millionaire-maker stock",
+          "AI data analytics",
+          "revenue growth",
+          "valuation",
+          "price-to-sales ratio",
+          "market cap",
+          "Rule of 40",
+          "earnings expectations",
+          "shareholder dilution"
+        ],
+        "insights": [
+          {
+            "ticker": "PLTR",
+            "sentiment": "neutral",
+            "sentiment_reasoning": "The article praises Palantir's execution, consistent beats on revenue and earnings, and a Rule of 40 score of 158%, but cites a steep valuation near 60 times sales, a megacap market cap, and the difficulty of achieving tenfold returns from here, leading to a balanced outlook."
+          },
+          {
+            "ticker": "AAPL",
+            "sentiment": "neutral",
+            "sentiment_reasoning": "Apple is mentioned only as the one company currently large enough to reach the $4.1 trillion market cap that Palantir would need for a millionaire-level return, so the reference is factual and carries no clear positive or negative view."
+          }
+        ]
+      }
+    ],
+    "status": "OK",
+    "request_id": "scrubbed",
+    "count": 3,
+    "next_url": "https://api.massive.com/v2/reference/news?cursor=YXA9MjAyNi0xMi0wNFQxMCUzQTMzJTNBMDJaJmFzPWJmYjk3MzlhZGVmZjk2ODMyNmNmMjgyYzY5YzY1YTdmNDc5NTJkZGI5MDQ5MGUwYTVlZGQyOWE3OGRiYmNmNzAmbGltaXQ9MyZvcmRlcj1kZXNjZW5kaW5nJnRpY2tlcj1BQVBM"
+  }
+}

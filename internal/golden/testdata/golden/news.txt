@@ -1,0 +1,44 @@
+args: news AAPL --limit 3 --base-url BASE_URL
+exit: 0
+-- stdout --
+[
+  {
+    "published_utc": "2026-12-04T12:35:02Z",
+    "publisher": "The Motley Fool",
+    "title": "Apple and Nvidia Can't Make Their Chips Without This Foundry Company. Here's Why Its Stock Could Soar.",
+    "tickers": [
+      "TSM",
+      "NVDA",
+      "AAPL"
+    ],
+    "url": "https://www.fool.com/investing/2026/12/04/apple-and-nvidia-can-t-make-their-chips-without-this-foundry-company-here-s-why-its-stock-could-soar/?source=iedfolrf0000001"
+  },
+  {
+    "published_utc": "2026-12-04T11:08:00Z",
+    "publisher": "Zacks Investment Research",
+    "title": "Grab These 4 ETFs to Own Apple Like Warren Buffett",
+    "tickers": [
+      "AAPL",
+      "BRK.A",
+      "BRK.B",
+      "IYW",
+      "FTEC",
+      "VGT",
+      "XLK",
+      "MSFT",
+      "NVDA"
+    ],
+    "url": "https://www.zacks.com/stock/news/3039853/grab-these-4-etfs-to-own-apple-like-warren-buffett?cid=CS-ZC-FT-etf_news_and_commentary-3039853"
+  },
+  {
+    "published_utc": "2026-12-04T10:33:02Z",
+    "publisher": "The Motley Fool",
+    "title": "Is Palantir Still a Millionaire-Maker Stock?",
+    "tickers": [
+      "PLTR",
+      "AAPL"
+    ],
+    "url": "https://www.fool.com/investing/2026/12/04/is-palantir-still-a-millionaire-maker-stock/?source=iedfolrf0000001"
+  }
+]
+-- stderr --

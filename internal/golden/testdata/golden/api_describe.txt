@@ -1,0 +1,128 @@
+args: api describe stocks trades
+exit: 0
+-- stdout --
+{
+  "command": "massive stocks trades",
+  "method": "GET",
+  "path": "/v3/trades/{stockTicker}",
+  "summary": "Trades",
+  "description": "Get trades for a ticker symbol in a given time range.",
+  "arguments": [
+    {
+      "name": "stockTicker",
+      "type": "string",
+      "description": "Specify a case-sensitive ticker symbol. For example, AAPL represents Apple Inc."
+    }
+  ],
+  "options": [
+    {
+      "name": "timestamp",
+      "type": "string",
+      "description": "Query by trade timestamp. Either a date with the format YYYY-MM-DD or a nanosecond timestamp.",
+      "flag": "--timestamp",
+      "required": false
+    },
+    {
+      "name": "order",
+      "type": "string",
+      "description": "Order results based on the `sort` field.",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "flag": "--order",
+      "required": false
+    },
+    {
+      "name": "limit",
+      "type": "integer",
+      "description": "Limit the number of results returned, default is 1000 and max is 50000.",
+      "flag": "--limit",
+      "required": false
+    },
+    {
+      "name": "sort",
+      "type": "string",
+      "description": "Sort field used for ordering.",
+      "enum": [
+        "timestamp"
+      ],
+      "flag": "--sort",
+      "required": false
+    }
+  ],
+  "filters": [
+    "timestamp.gte",
+    "timestamp.gt",
+    "timestamp.lte",
+    "timestamp.lt"
+  ],
+  "response_fields": [
+    {
+      "name": "conditions",
+      "type": "array",
+      "description": "A list of condition codes. See [Stocks Condition Codes](https://massive.com/docs/rest/stocks/market-operations/condition-codes) for what each code means."
+    },
+    {
+      "name": "correction",
+      "type": "integer",
+      "description": "The trade correction indicator."
+    },
+    {
+      "name": "decimal_size",
+      "type": "string",
+      "description": "The size of the trade including the fractional component. This is represented as a decimal string."
+    },
+    {
+      "name": "exchange",
+      "type": "integer",
+      "description": "The exchange ID. See <a href=\"https://massive.com/docs/rest/stocks/market-operations/exchanges\" alt=\"Exchanges\">Exchanges</a> for Massive's mapping of exchange…"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "description": "The Trade ID which uniquely identifies a trade. These are unique per combination of ticker, exchange, and TRF. For example: A trade for AAPL executed on NYSE…"
+    },
+    {
+      "name": "participant_timestamp",
+      "type": "integer",
+      "description": "The nanosecond accuracy Participant/Exchange Unix Timestamp. This is the timestamp of when the trade was actually generated at the exchange. Omitted on OTC…"
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "description": "The price of the trade. This is the actual dollar value per whole share of this trade. A trade of 100 shares with a price of $2.00 would be worth a total…"
+    },
+    {
+      "name": "sequence_number",
+      "type": "integer",
+      "description": "The sequence number represents the sequence in which trade events happened. These are increasing and unique per ticker symbol, but will not always be…"
+    },
+    {
+      "name": "sip_timestamp",
+      "type": "integer",
+      "description": "The nanosecond accuracy SIP Unix Timestamp. This is the timestamp of when the SIP received this trade from the exchange which produced it."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "description": "The size of a trade (also known as volume)."
+    },
+    {
+      "name": "tape",
+      "type": "integer",
+      "description": "There are 3 tapes which define which exchange the ticker is listed on. These are integers in our objects which represent the letter of the alphabet. Eg: 1 = A,…"
+    },
+    {
+      "name": "trf_id",
+      "type": "integer",
+      "description": "The ID for the Trade Reporting Facility where the trade took place."
+    },
+    {
+      "name": "trf_timestamp",
+      "type": "integer",
+      "description": "The nanosecond accuracy TRF (Trade Reporting Facility) Unix Timestamp. This is the timestamp of when the trade reporting facility received this trade."
+    }
+  ]
+}
+-- stderr --

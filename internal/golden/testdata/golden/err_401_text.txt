@@ -1,0 +1,6 @@
+args: get /v2/aggs/ticker/AAPL/prev --base-url BASE_URL
+env: MASSIVE_API_KEY=bad-key
+exit: 4
+-- stdout --
+-- stderr --
+error: HTTP 401: Unknown API Key (request_id scrubbed)

@@ -1,0 +1,53 @@
+args: reference tickers --search apple --limit 3 --base-url BASE_URL
+exit: 0
+-- stdout --
+{
+  "results": [
+    {
+      "ticker": "AAPI",
+      "name": "APPLE ISPORTS GROUP INC",
+      "market": "otc",
+      "locale": "us",
+      "primary_exchange": "OTC Link",
+      "type": "CS",
+      "active": true,
+      "currency_name": "USD",
+      "composite_figi": "BBG000CQN9X7",
+      "share_class_figi": "BBG001SGHPN2",
+      "last_updated_utc": "2026-10-16T06:13:02.409Z"
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc.",
+      "market": "stocks",
+      "locale": "us",
+      "primary_exchange": "XNAS",
+      "type": "CS",
+      "active": true,
+      "currency_name": "usd",
+      "cik": "0000320193",
+      "composite_figi": "BBG000B9XRY4",
+      "share_class_figi": "BBG001S5N8V8",
+      "last_updated_utc": "2026-12-04T07:09:19.083347074Z"
+    },
+    {
+      "ticker": "AAPX",
+      "name": "T-Rex 2X Long Apple Daily Target ETF",
+      "market": "stocks",
+      "locale": "us",
+      "primary_exchange": "BATS",
+      "type": "ETF",
+      "active": true,
+      "currency_name": "usd",
+      "cik": "0001771146",
+      "composite_figi": "BBG01KY72SD3",
+      "share_class_figi": "BBG01KY72T78",
+      "last_updated_utc": "2026-12-04T07:09:19.083347796Z"
+    }
+  ],
+  "status": "OK",
+  "request_id": "scrubbed",
+  "count": 3,
+  "next_url": "BASE_URL/v3/reference/tickers?cursor=YXA9JTVCJTIyQUFQWCUyMiUyQyUyMnN0b2NrcyUyMiUyQyUyMjIwMjYtMTItMDMlMjIlNUQmYXM9JTVCJTIyQUFQWDAwMDE3NzExNDYlMjIlNUQmbGltaXQ9MyZzZWFyY2g9YXBwbGUmc29ydD10aWNrZXI"
+}
+-- stderr --

@@ -1,0 +1,9 @@
+args: stocks aggregates AAPL 1 day 2026-11-02 2026-11-06 --dry-run
+exit: 0
+-- stdout --
+{
+  "method": "GET",
+  "url": "https://api.massive.com/v2/aggs/ticker/AAPL/range/1/day/2026-11-02/2026-11-06",
+  "curl": "curl -sS --max-time 30 -H \"Authorization: Bearer $MASSIVE_API_KEY\" 'https://api.massive.com/v2/aggs/ticker/AAPL/range/1/day/2026-11-02/2026-11-06'"
+}
+-- stderr --

@@ -1,0 +1,70 @@
+args: --help
+exit: 0
+-- stdout --
+Unofficial CLI for Massive market data: REST, WebSocket streams, and flat files.
+
+For agents: output is JSON in a pipe, and commands never prompt.
+  massive get <REST path>       GET any path of the Massive REST API (formerly Polygon.io),
+                                e.g. massive get /v2/aggs/ticker/MSFT/prev -p adjusted=true
+                                It adds the key, retries, and paging (--all). Use it when you know the path.
+  massive api search <words>    find a command across REST, WebSocket, and flat files
+  massive api describe CMD...   a command's arguments and response fields
+  massive find <name>           a ticker from a name: stocks, crypto, forex, indices
+  massive plan                  what the API key can reach (REST, WebSocket, flat files)
+  massive agent guide           the full guide: exit codes, dates, filters, flat-file SQL
+  MASSIVE_ERROR_FORMAT=json     errors as one JSON object on stderr
+
+Usage:
+  massive [flags] <command> [args]
+
+Start here:
+  find               Find a ticker from a name, even misspelled: find nvidea, find bitcoin
+  quote              One short price line per symbol
+  chart              Candles, with --sma, --ema, --rsi, and --macd; or compare symbols
+  get                Any REST path you already know, e.g. /v2/aggs/ticker/AAPL/prev
+
+Markets:
+  stocks             Prices, company data, filings, and analysts
+  options            Contracts, chains, greeks, and open interest
+  indices            Index values and snapshots
+  crypto             Prices, snapshots, and movers
+  forex              Rates, conversion, snapshots, and movers
+  futures            Contracts, prices, and trading schedules
+
+Other data:
+  consumer-spending  EU card spending by merchant
+  economy            Treasury yields, inflation, and jobs
+  etf                Fund profiles, holdings, and flows
+  reference          Tickers, exchanges, holidays, and market status
+  snapshot           Snapshot of any tickers across markets
+
+Live:
+  watch              Live quote board across stocks, options, crypto, and forex
+  chain              Live options chain with IV, delta, open interest, and volume
+  movers             Live board of today's top gainers and losers
+  news               Recent headlines for a ticker, or for all
+  alert              Wait until a price condition is true
+  ws                 Stream WebSocket channels; record and replay them
+
+Data jobs:
+  files              Browse, download, and query S3 flat files with SQL
+  backfill           Pull bar history for many symbols into one file
+
+Setup and help:
+  config             Store credentials in the keychain; manage profiles
+  plan               Show what this key can reach
+  doctor             Check the install, key, connection, and clock
+  api                Search the commands and describe one
+  agent              Install the guide for Claude Code, Codex, and Cursor
+  mcp                MCP server for agents that have no shell
+  spec               Update the OpenAPI spec the commands come from
+  completion         Tab completion: massive completion install
+
+Flags:
+      --error-format string   Error format on stderr: text or json. Default: MASSIVE_ERROR_FORMAT, else text.
+  -h, --help                  help for massive
+      --profile string        Stored credentials to use. Default: MASSIVE_PROFILE, else the default profile.
+  -V, --version               Show the version and exit.
+
+Run `massive <command> --help` for details. Docs: https://massive.com/docs
+-- stderr --

@@ -1,0 +1,4 @@
+# The golden tests compare bytes, and go generate copies these files into the
+# binary, so Git must not change their line endings on any system.
+internal/golden/testdata/** -text
+internal/assets/** -text

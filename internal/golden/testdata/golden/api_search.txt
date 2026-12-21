@@ -1,0 +1,67 @@
+args: api search short interest
+exit: 0
+-- stdout --
+[
+  {
+    "kind": "rest",
+    "command": "stocks short-interest",
+    "summary": "FINRA short interest",
+    "path": "/stocks/v1/short-interest"
+  },
+  {
+    "kind": "rest",
+    "command": "economy yields",
+    "summary": "US Treasury yields by maturity",
+    "path": "/fed/v1/treasury-yields"
+  },
+  {
+    "kind": "rest",
+    "command": "options open-interest-by-underlying",
+    "summary": "Daily open interest per underlying",
+    "path": "/options/v1/open-interest/underlying"
+  },
+  {
+    "kind": "rest",
+    "command": "stocks short-volume",
+    "summary": "Daily short sale volume",
+    "path": "/stocks/v1/short-volume"
+  },
+  {
+    "kind": "rest",
+    "command": "options open-interest",
+    "summary": "Daily open interest per contract",
+    "path": "/options/v1/open-interest"
+  },
+  {
+    "kind": "rest",
+    "command": "stocks macd",
+    "summary": "MACD with signal and histogram, from the API",
+    "path": "/v1/indicators/macd/{stockTicker}"
+  },
+  {
+    "kind": "rest",
+    "command": "crypto macd",
+    "summary": "MACD with signal and histogram, from the API",
+    "path": "/v1/indicators/macd/{cryptoTicker}"
+  },
+  {
+    "kind": "rest",
+    "command": "forex macd",
+    "summary": "MACD with signal and histogram, from the API",
+    "path": "/v1/indicators/macd/{fxTicker}"
+  },
+  {
+    "kind": "rest",
+    "command": "indices macd",
+    "summary": "MACD with signal and histogram, from the API",
+    "path": "/v1/indicators/macd/{indicesTicker}"
+  },
+  {
+    "kind": "rest",
+    "command": "options analytics expiration",
+    "summary": "Analytics per underlying and expiration",
+    "path": "/options/v1/analytics/expiration"
+  }
+]
+-- stderr --
+note: showing 10 of 13 matches; use --limit
