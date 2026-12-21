@@ -40,6 +40,10 @@ Steps and tokens are medians for each answer. With the guide, the agent got
 every answer right in 2 steps and read about 44% fewer tokens than with the
 MCP server. `massive agent install` adds the guide.
 
+The MCP server's misses: 3 came from a question about WebSocket access, which
+its tools can't check, and 2 from a counting question where it left out binary
+options on purpose.
+
 ## Install
 
 ```
