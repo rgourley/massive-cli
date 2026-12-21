@@ -24,7 +24,7 @@ You can also download a file for your system from the
 with Docker:
 
 ```
-docker run --rm -e MASSIVE_API_KEY ghcr.io/rgourley/massive quote AAPL
+docker run --rm -e MASSIVE_API_KEY ghcr.io/rgourley/massive-cli quote AAPL
 ```
 
 ## Set up

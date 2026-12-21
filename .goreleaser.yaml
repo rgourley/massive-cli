@@ -84,6 +84,6 @@ scoops:
 
 # docker run --rm -e MASSIVE_API_KEY ghcr.io/<owner>/massive get /v2/aggs/ticker/AAPL/prev
 dockers_v2:
-  - images: ["ghcr.io/rgourley/massive"]
+  - images: ["ghcr.io/rgourley/massive-cli"]
     tags: ["{{.Version}}", "{{ if not .Prerelease }}latest{{ end }}"]
     dockerfile: Dockerfile
