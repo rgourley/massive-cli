@@ -1,15 +1,44 @@
 # massive-cli
 
+[![Release](https://img.shields.io/github/v/release/rgourley/massive-cli)](https://github.com/rgourley/massive-cli/releases)
+[![Tests](https://github.com/rgourley/massive-cli/actions/workflows/test.yml/badge.svg)](https://github.com/rgourley/massive-cli/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 > **Unofficial.** This is an independent tool. Massive does not build, support,
 > or endorse it. For help, open an issue in this repository, not with Massive
 > support.
 
-`massive` gets market data from the [Massive](https://massive.com) API in your
-terminal: stocks, options, crypto, forex, indices, and futures. It is one file
-with nothing else to install, and it starts in a few milliseconds.
+massive-cli is a command-line tool for the [Massive](https://massive.com)
+market data API. It installs one command, `massive`, that gets stocks, options,
+crypto, forex, indices, and futures data in your terminal. It is one file with
+nothing else to install, and it starts in a few milliseconds.
 
 People get readable tables, charts, and live screens. Scripts and AI coding
 agents get JSON.
+
+![A candlestick chart of AAPL with 50- and 200-day moving averages and RSI](docs/images/chart.png)
+
+## Why a CLI
+
+One command works for a person and for an AI agent. In a terminal you see
+tables and charts. When a script or an agent runs the same command, it gets
+JSON. Agents that can run shell commands, such as Claude Code, Codex, and
+Cursor, already know how to use a command line, so they need no extra setup.
+They can also pipe the results into `jq` or Python.
+
+To check this, I asked an AI agent 18 market data questions, 3 times each
+(54 answers), with Claude Sonnet in December 2026. Only the tool changed:
+
+| How the agent got the data | Correct | Steps | Tokens read |
+|---|---|---|---|
+| This CLI, with its agent guide | 54 of 54 | 2 | 49,600 |
+| This CLI, with no guide | 54 of 54 | 4 | 108,700 |
+| Direct API calls with `curl` | 53 of 54 | 2 | 48,600 |
+| Massive's MCP server | 49 of 54 | 4 | 87,900 |
+
+Steps and tokens are medians for each answer. With the guide, the agent got
+every answer right in 2 steps and read about 44% fewer tokens than with the
+MCP server. `massive agent install` adds the guide.
 
 ## Install
 
@@ -57,6 +86,24 @@ massive news TSLA                     # the latest headlines
 
 If you leave out a ticker, the command asks for it. If you mistype one, it
 suggests the closest match.
+
+## Screens
+
+Type `massive` to search for a command, or pick a ready-to-run example:
+
+![The command search box with examples](docs/images/palette.png)
+
+A live price board for stocks, crypto, and forex:
+
+![A live quote board](docs/images/watch.png)
+
+A live options chain with implied volatility and delta:
+
+![An options chain for SPY](docs/images/chain.png)
+
+Find a ticker from a company name, then choose what to do with it:
+
+![Ticker search results for apple](docs/images/find.png)
 
 ## Data commands
 
