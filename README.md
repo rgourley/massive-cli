@@ -24,7 +24,9 @@ One command works for a person and for an AI agent. In a terminal you see
 tables and charts. When a script or an agent runs the same command, it gets
 JSON. Agents that can run shell commands, such as Claude Code, Codex, and
 Cursor, already know how to use a command line, so they need no extra setup.
-They can also pipe the results into `jq` or Python.
+They can also pipe the results into `jq` or Python. A CLI adds nothing to an
+agent's context until it runs, and `--fields` returns only the fields the agent
+asked for, so agents read fewer tokens.
 
 To check this, I asked an AI agent 18 market data questions, 3 times each
 (54 answers), with Claude Sonnet in December 2026:
