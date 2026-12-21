@@ -27,22 +27,17 @@ Cursor, already know how to use a command line, so they need no extra setup.
 They can also pipe the results into `jq` or Python.
 
 To check this, I asked an AI agent 18 market data questions, 3 times each
-(54 answers), with Claude Sonnet in December 2026. Only the tool changed:
+(54 answers), with Claude Sonnet in December 2026:
 
 | How the agent got the data | Correct | Steps | Tokens read |
 |---|---|---|---|
 | This CLI, with its agent guide | 54 of 54 | 2 | 49,600 |
 | This CLI, with no guide | 54 of 54 | 4 | 108,700 |
 | Direct API calls with `curl` | 53 of 54 | 2 | 48,600 |
-| Massive's MCP server | 49 of 54 | 4 | 87,900 |
 
 Steps and tokens are medians for each answer. With the guide, the agent got
-every answer right in 2 steps and read about 44% fewer tokens than with the
-MCP server. `massive agent install` adds the guide.
-
-The MCP server's misses: 3 came from a question about WebSocket access, which
-its tools can't check, and 2 from a counting question where it left out binary
-options on purpose.
+every answer right in 2 steps, and read less than half the tokens it needed
+without the guide. `massive agent install` adds the guide.
 
 ## Install
 
@@ -193,8 +188,10 @@ massive agent install claude      # for Claude Code
 massive agent install agents-md   # adds a short guide to ./AGENTS.md
 ```
 
-For an AI tool without a shell, `massive mcp` starts an MCP server. The client
-config is `{"command": "massive", "args": ["mcp"]}`.
+For an AI tool that cannot run commands, use Massive's official MCP server,
+[mcp_massive](https://github.com/massive-com/mcp_massive). This CLI also has a
+small MCP mode, `massive mcp`, with the client config
+`{"command": "massive", "args": ["mcp"]}`.
 
 ## If something goes wrong
 
