@@ -1,9 +1,12 @@
 package live
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -12,6 +15,7 @@ import (
 
 	"github.com/rgourley/massive-cli/internal/core"
 	"github.com/rgourley/massive-cli/internal/jsonx"
+	"github.com/rgourley/massive-cli/internal/symbols"
 )
 
 // `massive movers` shows the top gainers and losers. For stocks it drops
@@ -43,9 +47,66 @@ func moverRow(ticker *jsonx.Object) *jsonx.Object {
 // typeCache maps a ticker to its reference type, e.g. CS, ETF, or WARRANT. The value is nil when the type is unknown.
 type typeCache map[string]any
 
-// fillTypes looks up the type of each ticker that the cache does not hold.
-// A failed lookup gives an unknown type, so the ticker stays on the board.
-func fillTypes(c *core.Client, tickers []string, cache typeCache) {
+// typesMaxAge is how long the saved ticker types stay in use. A ticker seldom changes its type.
+const typesMaxAge = 30 * 24 * time.Hour
+
+// typesPath returns the file that keeps the ticker types that movers looked up.
+func typesPath() string {
+	dir, err := os.UserCacheDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(dir, "massive", "ticker-types.json")
+}
+
+// knownTypes returns a type cache with the saved ticker types, when they are
+// younger than typesMaxAge, and the types from the cached ticker list of
+// market. fillTypes looks up the other tickers.
+func knownTypes(market string) typeCache {
+	cache := typeCache{}
+	if path := typesPath(); path != "" {
+		if info, err := os.Stat(path); err == nil && time.Since(info.ModTime()) < typesMaxAge {
+			var saved map[string]string
+			if data, err := os.ReadFile(path); err == nil && json.Unmarshal(data, &saved) == nil {
+				for t, kind := range saved {
+					cache[t] = kind
+				}
+			}
+		}
+	}
+	for _, t := range symbols.Cached(market) {
+		if t.Type != "" {
+			cache[t.Ticker] = t.Type
+		}
+	}
+	return cache
+}
+
+// saveTypes writes the known types of cache to typesPath. A failed write only costs speed, so it is not an error.
+func saveTypes(cache typeCache) {
+	path := typesPath()
+	if path == "" {
+		return
+	}
+	known := map[string]string{}
+	for t, kind := range cache {
+		if s, ok := kind.(string); ok && s != "" {
+			known[t] = s
+		}
+	}
+	data, err := json.Marshal(known)
+	if err != nil {
+		return
+	}
+	if os.MkdirAll(filepath.Dir(path), 0o700) == nil {
+		_ = core.WriteFileAtomic(path, data, 0o600)
+	}
+}
+
+// fillTypes looks up the type of each ticker that the cache does not hold, and
+// reports whether it found a new type. A failed lookup gives an unknown type,
+// so the ticker stays on the board.
+func fillTypes(c *core.Client, tickers []string, cache typeCache) bool {
 	var missingTickers []string
 	for _, t := range tickers {
 		if _, ok := cache[t]; !ok {
@@ -71,9 +132,12 @@ func fillTypes(c *core.Client, tickers []string, cache typeCache) {
 		}()
 	}
 	wg.Wait()
+	added := false
 	for i, t := range missingTickers {
 		cache[t] = found[i]
+		added = added || found[i] != nil
 	}
+	return added
 }
 
 // moversBoard is the data of the board.
@@ -108,7 +172,9 @@ func loadMovers(c *core.Client, market string, allTypes bool, cache typeCache) (
 			for i, r := range rows {
 				tickers[i] = jsonx.String(r.Value("ticker"))
 			}
-			fillTypes(c, tickers, cache)
+			if fillTypes(c, tickers, cache) {
+				saveTypes(cache)
+			}
 			var kept []*jsonx.Object
 			for _, r := range rows {
 				if !excludedTypes[jsonx.String(cache[jsonx.String(r.Value("ticker"))])] {
@@ -221,7 +287,7 @@ func moversCommand() *cobra.Command {
 			checkChoice("--market", market, marketNames)
 			checkMin(cmd, "interval", interval, 2)
 			c := core.NewClient(core.RequireKey(core.ResolveKey(apiKey)), baseURL)
-			cache := typeCache{}
+			cache := knownTypes(market)
 			board, err := loadMovers(c, market, allTypes, cache)
 			if err != nil {
 				core.Fail(err)

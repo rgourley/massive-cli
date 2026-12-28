@@ -356,7 +356,13 @@ func tableCell(value any) string {
 		}
 		return text
 	}
-	return strconv.FormatFloat(f, 'g', 6, 64)
+	text := strconv.FormatFloat(f, 'g', 6, 64)
+	if strings.ContainsAny(text, "eE") {
+		// A very small number, such as a crypto trade size, shows in plain decimals: 0.00000892.
+		rounded, _ := strconv.ParseFloat(text, 64)
+		text = strconv.FormatFloat(rounded, 'f', -1, 64)
+	}
+	return text
 }
 
 func width(s string) int { return utf8.RuneCountInString(s) }
@@ -370,9 +376,18 @@ func pad(s string, w int) string {
 
 // PrintRecord prints one record as `field  value` lines.
 // A nested object spreads into dotted fields, and an empty field is left out.
+// A field that holds a list of objects, such as a list of trades, prints after
+// the other fields as its own table.
 func PrintRecord(record *jsonx.Object) {
 	flat := flattenRows([]*jsonx.Object{record})
-	keys := tableColumns(flat)
+	var keys, lists []string
+	for _, k := range tableColumns(flat) {
+		if objectList(flat[0].Value(k)) != nil {
+			lists = append(lists, k)
+		} else {
+			keys = append(keys, k)
+		}
+	}
 	w := 0
 	for _, k := range keys {
 		w = max(w, width(Sanitize(k)))
@@ -380,6 +395,23 @@ func PrintRecord(record *jsonx.Object) {
 	for _, k := range keys {
 		fmt.Printf("%s  %s\n", Bold(pad(Sanitize(k), w)), Display(k, flat[0].Value(k)))
 	}
+	for _, k := range lists {
+		fmt.Printf("\n%s\n", Bold(Sanitize(k)))
+		PrintTable(objectList(flat[0].Value(k)), nil)
+	}
+}
+
+// objectList returns v as objects when v is a list whose items are all objects, else nil.
+func objectList(v any) []*jsonx.Object {
+	list, ok := v.([]any)
+	if !ok || len(list) == 0 {
+		return nil
+	}
+	objects := jsonx.Objects(list)
+	if len(objects) != len(list) {
+		return nil
+	}
+	return objects
 }
 
 // flattenRows returns rows with each nested object spread into dotted keys,

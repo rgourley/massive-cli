@@ -425,6 +425,13 @@ func restCommand(e core.Entry) *cobra.Command {
 			}
 		}
 		help := core.FirstLine(jsonx.String(p.Value("description")), 400)
+		if tickerFlag != "" && q.flag == tickerFlag {
+			// The spec text of a ticker filter is often vague. It is the same as the TICKER word.
+			help = "The ticker to filter by, the same as the TICKER word."
+			if q.name == "tickers" {
+				help += " Several: AAPL,MSFT."
+			}
+		}
 		schema, _ := p.Value("schema").(*jsonx.Object)
 		if ex, ok := schema.Get("example"); ok && ex != nil && !strings.Contains(help, "e.g.") {
 			help = strings.TrimSpace(help + " [e.g. " + cellText(ex) + "]")

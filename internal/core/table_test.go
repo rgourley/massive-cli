@@ -17,7 +17,8 @@ func TestTableCell(t *testing.T) {
 		"60481.2234":         "60481.22", // a large price keeps cents
 		"1.083456":           "1.08346",  // forex keeps 5 decimals
 		"0.000123456789":     "0.000123457",
-		"34402411.0":         "34402411", // a volume sent as a decimal
+		"8.92e-06":           "0.00000892", // no scientific notation
+		"34402411.0":         "34402411",   // a volume sent as a decimal
 		"116421.93":          "116421.93",
 		"-2.5":               "-2.50",
 		"42":                 "42", // an integer stays as sent

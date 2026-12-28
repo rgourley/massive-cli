@@ -205,4 +205,7 @@ var ExampleArgs = map[string][]string{
 	"options details":           {"O:SPY281215C00600000"},
 	"options snapshot":          {"SPY", "O:SPY281215C00600000"},
 	"stocks analysts consensus": {"AAPL"},
+	// GCJ5 is the example in the futures descriptions of the spec.
+	"futures quotes": {"GCJ5"},
+	"futures trades": {"GCJ5"},
 }
