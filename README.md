@@ -41,6 +41,11 @@ Steps and tokens are medians for each answer. With the guide, the agent got
 every answer right in 2 steps, and read less than half the tokens it needed
 without the guide. `massive agent install` adds the guide.
 
+Compared with Massive's MCP server on the same questions, agents read about 44%
+fewer tokens with this CLI and its guide. The CLI needs an AI tool that can run
+terminal commands, such as Claude Code or Cursor. For chat apps that can't, such
+as Claude Desktop or ChatGPT, use Massive's MCP server.
+
 ## Install
 
 ```
