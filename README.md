@@ -28,23 +28,13 @@ They can also pipe the results into `jq` or Python. A CLI adds nothing to an
 agent's context until it runs, and `--fields` returns only the fields the agent
 asked for, so agents read fewer tokens.
 
-To check this, I asked an AI agent 18 market data questions, 3 times each
-(54 answers), with Claude Sonnet in December 2026:
-
-| How the agent got the data | Correct | Steps | Tokens read |
-|---|---|---|---|
-| This CLI, with its agent guide | 54 of 54 | 2 | 49,600 |
-| This CLI, with no guide | 54 of 54 | 4 | 108,700 |
-| Direct API calls with `curl` | 53 of 54 | 2 | 48,600 |
-
-Steps and tokens are medians for each answer. With the guide, the agent got
-every answer right in 2 steps, and read less than half the tokens it needed
-without the guide. `massive agent install` adds the guide.
-
-Compared with Massive's MCP server on the same questions, agents read about 44%
-fewer tokens with this CLI and its guide. The CLI needs an AI tool that can run
-terminal commands, such as Claude Code or Cursor. For chat apps that can't, such
-as Claude Desktop or ChatGPT, use Massive's MCP server.
+To check this, I asked an AI agent 18 market data questions, 3 times each, with
+Claude Sonnet in December 2026. With the agent guide, it got all 54 answers right
+in 2 steps. It read less than half the tokens it needed without the guide, and
+about 44% fewer than with Massive's MCP server. The CLI needs an AI tool that can
+run terminal commands, such as Claude Code or Cursor. For chat apps that can't,
+such as Claude Desktop or ChatGPT, use Massive's MCP server.
+`massive agent install` adds the guide.
 
 ## Install
 
